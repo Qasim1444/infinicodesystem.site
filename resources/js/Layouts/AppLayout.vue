@@ -32,6 +32,8 @@ import AppFooter from '../Components/layout/AppFooter.vue'
 import CookieConsent from '../Components/ui/CookieConsent.vue'
 
 function readPreference(key, fallback) {
+  if (typeof window === 'undefined') return fallback
+
   try {
     return window.localStorage.getItem(key) || fallback
   } catch (error) {

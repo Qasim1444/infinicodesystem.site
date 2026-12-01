@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('HomeView', [
+    return view('marketing.home', [
         'homeServices' => SiteData::homeServices(),
         'featuredProjects' => SiteData::projects(),
         'stats' => SiteData::stats(),
@@ -32,7 +32,7 @@ Route::get('/about', function () {
 
 // Services
 Route::get('/services', function () {
-    return Inertia::render('ServicesView', [
+    return view('marketing.services', [
         'services' => SiteData::services(),
     ]);
 })->name('services');
@@ -141,13 +141,19 @@ $staticBlogComponents = [
 ];
 
 Route::get('/blog', function () {
-    return Inertia::render('StaticBlogView');
+    return view('marketing.blog.index', [
+        'posts' => BlogContent::posts(),
+        'categories' => BlogContent::categories(),
+    ]);
 })->name('blog');
 
 Route::get('/blog/{slug}', function (string $slug) use ($staticBlogComponents) {
     abort_unless(isset($staticBlogComponents[$slug]), 404);
 
-    return Inertia::render($staticBlogComponents[$slug]);
+    return view('marketing.blog.show', [
+        'post' => BlogContent::find($slug),
+        'relatedPosts' => BlogContent::relatedPosts($slug),
+    ]);
 })->where('slug', implode('|', array_keys($staticBlogComponents)))->name('blog-post');
 
 // Standalone secondary pages

@@ -7,20 +7,21 @@ use App\Notifications\ContactReceived;
 use App\Services\MetaConversionsService;
 use App\Support\MarketingConsent;
 use App\Support\SiteData;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
-use Inertia\Inertia;
 
 class ContactController extends Controller
 {
     /**
-     * Show the contact page (Inertia view).
+     * Show the server-rendered contact page.
      */
-    public function view()
+    public function view(): View
     {
-        return Inertia::render('ContactView', [
+        return view('marketing.contact', [
             'services' => SiteData::services(),
         ]);
     }
@@ -28,7 +29,7 @@ class ContactController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, MetaConversionsService $meta): JsonResponse
+    public function store(Request $request, MetaConversionsService $meta): RedirectResponse|JsonResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -80,7 +81,11 @@ class ContactController extends Controller
         // The enquiry is saved and accepted at this point - only now is it a Lead.
         $this->trackLead($request, $meta, $contact, $data['event_id'] ?? null, $data['event_source_url'] ?? null);
 
-        return response()->json(['ok' => true, 'id' => $contact->id], 201);
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'id' => $contact->id], 201);
+        }
+
+        return redirect()->route('contact')->with('success', 'Thanks. Your message has been submitted successfully.');
     }
 
     /**

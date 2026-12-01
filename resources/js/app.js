@@ -11,7 +11,9 @@ import { setupMetaPixel } from './meta-pixel.js';
 
 // Registered before createInertiaApp so the initial Inertia navigate event
 // (and therefore the first PageView) is captured.
-setupMetaPixel();
+if (typeof window !== 'undefined') {
+    setupMetaPixel();
+}
 
 const pages = import.meta.glob('./Pages/**/*.vue');
 
