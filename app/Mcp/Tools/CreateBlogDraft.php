@@ -1,3 +1,4 @@
+
 <?php
 
 namespace App\Mcp\Tools;
@@ -19,7 +20,13 @@ class CreateBlogDraft extends Tool
     public function handle(Request $request): Response
     {
         $data = $this->validatedInput($request, [
-            'title', 'slug', 'excerpt', 'content', 'category', 'meta_title', 'meta_description',
+            'title',
+            'slug',
+            'excerpt',
+            'content',
+            'category',
+            'meta_title',
+            'meta_description',
         ], [
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', 'alpha_dash', 'unique:posts,slug'],
@@ -35,9 +42,11 @@ class CreateBlogDraft extends Tool
         }
 
         $user = $request->user('api');
+
         $slug = filled($data['slug'] ?? null)
             ? $data['slug']
             : $this->uniqueSlug(Str::slug($data['title']));
+
         $post = BlogPost::query()->create([
             'user_id' => $user?->getAuthIdentifier(),
             'title' => $data['title'],
@@ -45,7 +54,9 @@ class CreateBlogDraft extends Tool
             'excerpt' => $data['excerpt'],
             'content' => $data['content'],
             'category_id' => $this->categoryId($data['category'] ?? null),
-            'author_name' => $user?->getAuthIdentifier() ? $user->name : 'Infinicode System',
+            'author_name' => $user?->getAuthIdentifier()
+                ? $user->name
+                : 'Infinicode System',
             'author_role' => 'AI-assisted draft',
             'meta_title' => $data['meta_title'] ?? null,
             'meta_description' => $data['meta_description'] ?? null,
@@ -68,13 +79,36 @@ class CreateBlogDraft extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'title' => $schema->string()->maxLength(255)->description('The draft title.')->required(),
-            'slug' => $schema->string()->maxLength(255)->description('Optional URL slug; generated from the title when omitted.'),
-            'excerpt' => $schema->string()->maxLength(2000)->description('A short summary for the blog index.')->required(),
-            'content' => $schema->string()->maxLength(50000)->description('The complete draft body in Markdown. Raw HTML is stripped when rendered.')->required(),
-            'category' => $schema->string()->maxLength(100)->description('Optional category name.'),
-            'meta_title' => $schema->string()->maxLength(255)->description('Optional SEO title.'),
-            'meta_description' => $schema->string()->maxLength(500)->description('Optional SEO description.'),
+            'title' => $schema->string()
+                ->max(255)
+                ->description('The draft title.')
+                ->required(),
+
+            'slug' => $schema->string()
+                ->max(255)
+                ->description('Optional URL slug; generated from the title when omitted.'),
+
+            'excerpt' => $schema->string()
+                ->max(2000)
+                ->description('A short summary for the blog index.')
+                ->required(),
+
+            'content' => $schema->string()
+                ->max(50000)
+                ->description('The complete draft body in Markdown. Raw HTML is stripped when rendered.')
+                ->required(),
+
+            'category' => $schema->string()
+                ->max(100)
+                ->description('Optional category name.'),
+
+            'meta_title' => $schema->string()
+                ->max(255)
+                ->description('Optional SEO title.'),
+
+            'meta_description' => $schema->string()
+                ->max(500)
+                ->description('Optional SEO description.'),
         ];
     }
 }
