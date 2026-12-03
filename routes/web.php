@@ -120,7 +120,6 @@ Route::get('/academy', function () {
         'academyStats' => SiteData::academyStats(),
         'studentProjects' => SiteData::studentProjects(),
         'studentTestimonials' => SiteData::studentTestimonials(),
-        'studentTestimonials' => SiteData::studentTestimonials(),
     ]);
 })->name('academy');
 
