@@ -14,11 +14,20 @@ use Illuminate\Support\Str;
 #[Fillable([
     'user_id', 'title', 'slug', 'excerpt', 'content', 'image', 'category_id',
     'author_name', 'author_role', 'meta_title', 'meta_description', 'status',
-    'is_featured', 'is_published', 'published_at',
+    'is_featured', 'is_published', 'published_at', 'article_layout',
 ])]
 class BlogPost extends Model
 {
     protected $table = 'posts';
+
+    protected static function booted(): void
+    {
+        static::updating(static function (BlogPost $post): void {
+            if ($post->isDirty(['title', 'excerpt', 'content'])) {
+                $post->article_layout = null;
+            }
+        });
+    }
 
     /** @return array<string, string> */
     protected function casts(): array
@@ -27,6 +36,7 @@ class BlogPost extends Model
             'is_featured' => 'boolean',
             'is_published' => 'boolean',
             'published_at' => 'datetime',
+            'article_layout' => 'array',
         ];
     }
 
@@ -38,6 +48,13 @@ class BlogPost extends Model
                 $query->whereNull('published_at')
                     ->orWhere('published_at', '<=', now());
             });
+    }
+
+    /** @param Builder<BlogPost> $query */
+    public function scopeDraft(Builder $query): void
+    {
+        $query->where('is_published', false)
+            ->where('status', 'draft');
     }
 
     /** @return BelongsTo<User, BlogPost> */
@@ -92,13 +109,16 @@ class BlogPost extends Model
         ];
     }
 
-    private function bodyHtml(): ?string
+    private function bodyHtml(): string
     {
-        if (preg_match('/<\s*(?:p|h[1-6]|ul|ol|li|blockquote|strong|em|a|br|hr)\b/i', $this->content) !== 1) {
-            return null;
+        if (preg_match('/<\s*(?:p|h[1-6]|ul|ol|li|blockquote|strong|em|a|br|hr)\b/i', $this->content) === 1) {
+            return RichContentRenderer::make($this->content)->toHtml();
         }
 
-        return RichContentRenderer::make($this->content)->toHtml();
+        return Str::markdown($this->content, [
+            'html_input' => 'strip',
+            'allow_unsafe_links' => false,
+        ]);
     }
 
     /** @return array<int, array<string, mixed>> */

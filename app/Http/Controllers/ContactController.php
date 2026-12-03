@@ -8,19 +8,17 @@ use App\Services\MetaConversionsService;
 use App\Support\MarketingConsent;
 use App\Support\SiteData;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
-use Inertia\Inertia;
+use Illuminate\View\View;
 
 class ContactController extends Controller
 {
-    /**
-     * Show the contact page (Inertia view).
-     */
-    public function view()
+    public function view(): View
     {
-        return Inertia::render('ContactView', [
+        return view('marketing.pages.contact', [
             'services' => SiteData::services(),
         ]);
     }
@@ -28,7 +26,7 @@ class ContactController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, MetaConversionsService $meta): JsonResponse
+    public function store(Request $request, MetaConversionsService $meta): JsonResponse|RedirectResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -50,7 +48,9 @@ class ContactController extends Controller
 
         // Silently drop bots that filled the honeypot field.
         if (! empty($data['website'] ?? null)) {
-            return response()->json(['ok' => true], 200);
+            return $request->expectsJson()
+                ? response()->json(['ok' => true], 200)
+                : back()->with('success', 'Thanks for your message. We will be in touch soon.');
         }
 
         $contact = Contact::create([
@@ -80,7 +80,9 @@ class ContactController extends Controller
         // The enquiry is saved and accepted at this point - only now is it a Lead.
         $this->trackLead($request, $meta, $contact, $data['event_id'] ?? null, $data['event_source_url'] ?? null);
 
-        return response()->json(['ok' => true, 'id' => $contact->id], 201);
+        return $request->expectsJson()
+            ? response()->json(['ok' => true, 'id' => $contact->id], 201)
+            : back()->with('success', 'Thanks for your message. We will be in touch soon.');
     }
 
     /**

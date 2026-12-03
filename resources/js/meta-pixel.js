@@ -1,12 +1,11 @@
 /**
- * Meta Pixel wiring for the Inertia app.
+ * Meta Pixel wiring for server-rendered pages.
  *
- * The base code itself lives in resources/views/app.blade.php and is only
+ * The base code itself lives in resources/views/layouts/marketing.blade.php and is only
  * executed here, once marketing consent has been granted. Every helper is a
  * no-op when the pixel is not configured or consent is missing, so calling
  * them from pages is always safe.
  */
-import { router } from '@inertiajs/vue3'
 import { marketingAllowed, onConsentChange } from './consent'
 
 let pageViewsSent = 0
@@ -108,19 +107,18 @@ function handleContactClick(event) {
 }
 
 /**
- * Called once from app.js, BEFORE createInertiaApp, so the initial
- * `inertia:navigate` event is captured and PageView fires exactly once per
- * navigation (including the first page load).
+ * Called once for each server-rendered page load.
  */
 export function setupMetaPixel() {
   if (!configured()) return
 
-  router.on('navigate', () => trackPageView())
-
   document.addEventListener('click', handleContactClick, true)
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', trackPageView, { once: true })
+  } else {
+    trackPageView()
+  }
 
-  // If consent arrives after the page has already loaded, catch up with the
-  // PageView the visitor would otherwise have missed.
   onConsentChange((consent) => {
     if (consent?.marketing && pageViewsSent === 0) trackPageView()
   })

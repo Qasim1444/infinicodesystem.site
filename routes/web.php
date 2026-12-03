@@ -1,19 +1,32 @@
 <?php
 
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\SitemapController;
-use App\Support\BlogContent;
+use App\Models\BlogPost;
 use App\Support\SiteData;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('HomeView', [
+    return view('marketing.pages.home', [
         'homeServices' => SiteData::homeServices(),
         'featuredProjects' => SiteData::projects(),
         'stats' => SiteData::stats(),
         'clientTestimonials' => SiteData::clientTestimonials(),
-        'recentPosts' => array_slice(BlogContent::posts(), 0, 3),
+        'recentPosts' => BlogPost::query()
+            ->published()
+            ->with('category:id,name')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get(['id', 'title', 'slug', 'excerpt', 'category_id'])
+            ->map(static fn (BlogPost $post): array => [
+                'slug' => $post->slug,
+                'title' => $post->title,
+                'category' => $post->category?->name ?? '',
+                'excerpt' => $post->excerpt,
+            ])
+            ->all(),
         'techCategories' => SiteData::techCategories(),
         'differentiators' => SiteData::differentiators(),
         'processSteps' => SiteData::processSteps(),
@@ -22,7 +35,7 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/about', function () {
-    return Inertia::render('AboutView', [
+    return view('marketing.pages.about', [
         'team' => SiteData::team(),
         'values' => SiteData::values(),
         'timeline' => SiteData::timeline(),
@@ -30,177 +43,149 @@ Route::get('/about', function () {
     ]);
 })->name('about');
 
-// Services
 Route::get('/services', function () {
-    return Inertia::render('ServicesView', [
+    return view('marketing.pages.services', [
         'services' => SiteData::services(),
     ]);
 })->name('services');
 
-// Static SEO service pages
-$staticServiceComponents = [
-    'laravel-development' => 'Services/LaravelDevelopment',
-    'react-native-development' => 'Services/ReactNativeDevelopment',
-    'crm-erp-development' => 'Services/CrmErpDevelopment',
-    'pos-inventory' => 'Services/PosInventory',
-    'ai-automation' => 'Services/AiAutomation',
-    'saas-development' => 'Services/SaasDevelopment',
-    'api-development' => 'Services/ApiDevelopment',
-    'custom-software' => 'Services/CustomSoftware',
+$staticServicePages = [
+    'laravel-development' => 'LaravelDevelopment',
+    'react-native-development' => 'ReactNativeDevelopment',
+    'crm-erp-development' => 'CrmErpDevelopment',
+    'pos-inventory' => 'PosInventory',
+    'ai-automation' => 'AiAutomation',
+    'saas-development' => 'SaasDevelopment',
+    'api-development' => 'ApiDevelopment',
+    'custom-software' => 'CustomSoftware',
 ];
-Route::get('/services/{staticSlug}', function (string $staticSlug) use ($staticServiceComponents) {
-    abort_unless(isset($staticServiceComponents[$staticSlug]), 404);
 
-    return Inertia::render($staticServiceComponents[$staticSlug]);
-})->where('staticSlug', implode('|', array_keys($staticServiceComponents)))->name('static-service');
+Route::get('/services/{staticSlug}', function (string $staticSlug) use ($staticServicePages) {
+    abort_unless(isset($staticServicePages[$staticSlug]), 404);
+
+    return view('marketing.pages.services.landing', [
+        'page' => SiteData::staticServicePage($staticSlug),
+    ]);
+})->where('staticSlug', implode('|', array_keys($staticServicePages)))->name('static-service');
 
 Route::get('/services/{slug}', function (string $slug) {
-    return Inertia::render('ServiceDetailView', [
+    return view('marketing.pages.service-detail', [
         'service' => SiteData::getService($slug),
         'services' => SiteData::services(),
+        'serviceContent' => SiteData::servicePageContent($slug),
+        'deliverySteps' => SiteData::deliverySteps(),
+        'showcase' => SiteData::serviceShowcase($slug),
+        'serviceArabic' => SiteData::serviceTranslations($slug),
         'slug' => $slug,
     ]);
 })->name('service-detail');
 
-// Engineering talent
 Route::get('/engineers', function () {
-    return Inertia::render('EngineersView');
+    $engineerData = SiteData::engineers();
+
+    return view('marketing.pages.engineers', [
+        ...$engineerData,
+        'team' => $engineerData['engineers'],
+    ]);
 })->name('engineers');
 
 Route::get('/engineers/{slug}', function (string $slug) {
-    return Inertia::render('EngineerDetailView', [
+    $engineerData = SiteData::engineers();
+
+    return view('marketing.pages.engineer-detail', [
+        ...$engineerData,
+        'engineer' => collect($engineerData['engineers'])->firstWhere('slug', $slug),
         'slug' => $slug,
     ]);
 })->name('engineer-detail');
 
-// Work / case studies
 Route::get('/work', function () {
-    return Inertia::render('WorkView', [
+    return view('marketing.pages.work', [
         'projects' => SiteData::projects(),
         'projectCategories' => SiteData::projectCategories(),
     ]);
 })->name('work');
 
 Route::get('/work/{slug}', function (string $slug) {
-    return Inertia::render('WorkDetailView', [
+    return view('marketing.pages.work-detail', [
         'project' => SiteData::getProject($slug),
         'projects' => SiteData::projects(),
         'slug' => $slug,
     ]);
 })->name('work-detail');
 
-// Academy / courses
 Route::get('/academy', function () {
-    return Inertia::render('AcademyView', [
+    return view('marketing.pages.academy', [
         'courses' => SiteData::courses(),
         'academyStats' => SiteData::academyStats(),
         'studentProjects' => SiteData::studentProjects(),
+        'studentTestimonials' => SiteData::studentTestimonials(),
+        'studentTestimonials' => SiteData::studentTestimonials(),
     ]);
 })->name('academy');
 
 Route::get('/academy/{slug}', function (string $slug) {
-    return Inertia::render('CourseDetailView', [
+    return view('marketing.pages.course-detail', [
         'course' => SiteData::getCourse($slug),
         'courses' => SiteData::courses(),
         'slug' => $slug,
     ]);
 })->name('course-detail');
 
-// Static code-based blog
-$staticBlogComponents = [
-    'choose-laravel-development-company' => 'Blog/ChooseLaravelDevelopmentCompany',
-    'laravel-saas-development-features' => 'Blog/LaravelSaasDevelopmentFeatures',
-    'when-to-build-a-custom-crm' => 'Blog/WhenToBuildACustomCrm',
-    'plan-secure-laravel-api-integration' => 'Blog/PlanSecureLaravelApiIntegration',
-    'laravel-codebase-handover-checklist' => 'Blog/LaravelCodebaseHandoverChecklist',
-    'prepare-before-hiring-react-native-team' => 'Blog/PrepareBeforeHiringReactNativeTeam',
-    'react-native-app-development-cost-drivers' => 'Blog/ReactNativeAppDevelopmentCostDrivers',
-    'react-native-vs-native-mobile-development' => 'Blog/ReactNativeVsNativeMobileDevelopment',
-    'react-native-app-qa-checklist' => 'Blog/ReactNativeAppQaChecklist',
-    'react-native-api-integration-guide' => 'Blog/ReactNativeApiIntegrationGuide',
-    'custom-crm-vs-off-the-shelf-crm' => 'Blog/CustomCrmVsOffTheShelfCrm',
-    'crm-workflow-mapping-before-development' => 'Blog/CrmWorkflowMappingBeforeDevelopment',
-    'erp-software-development-where-to-start' => 'Blog/ErpSoftwareDevelopmentWhereToStart',
-    'role-based-business-dashboard-development' => 'Blog/RoleBasedBusinessDashboardDevelopment',
-    'custom-crm-data-migration-checklist' => 'Blog/CustomCrmDataMigrationChecklist',
-    'custom-pos-vs-packaged-pos' => 'Blog/CustomPosVsPackagedPos',
-    'multi-location-inventory-system-planning' => 'Blog/MultiLocationInventorySystemPlanning',
-    'pos-and-inventory-integrations-guide' => 'Blog/PosAndInventoryIntegrationsGuide',
-    'replace-inventory-spreadsheets' => 'Blog/ReplaceInventorySpreadsheets',
-    'pos-software-discovery-checklist' => 'Blog/PosSoftwareDiscoveryChecklist',
-    'ai-automation-use-cases-business-operations' => 'Blog/AiAutomationUseCasesBusinessOperations',
-    'workflow-automation-vs-ai-assistant' => 'Blog/WorkflowAutomationVsAiAssistant',
-    'rag-implementation-internal-knowledge-base' => 'Blog/RagImplementationInternalKnowledgeBase',
-    'ai-document-processing-workflow' => 'Blog/AiDocumentProcessingWorkflow',
-    'add-ai-to-existing-laravel-application' => 'Blog/AddAiToExistingLaravelApplication',
-    'custom-software-discovery-workshop-guide' => 'Blog/CustomSoftwareDiscoveryWorkshopGuide',
-    'scalable-multi-tenant-saas-architecture' => 'Blog/ScalableMultiTenantSaasArchitecture',
-    'api-development-integration-planning' => 'Blog/ApiDevelopmentIntegrationPlanning',
-    'reduce-custom-software-project-risk' => 'Blog/ReduceCustomSoftwareProjectRisk',
-    'custom-software-launch-roadmap' => 'Blog/CustomSoftwareLaunchRoadmap',
-];
+Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog-post');
 
-Route::get('/blog', function () {
-    return Inertia::render('StaticBlogView');
-})->name('blog');
-
-Route::get('/blog/{slug}', function (string $slug) use ($staticBlogComponents) {
-    abort_unless(isset($staticBlogComponents[$slug]), 404);
-
-    return Inertia::render($staticBlogComponents[$slug]);
-})->where('slug', implode('|', array_keys($staticBlogComponents)))->name('blog-post');
-
-// Standalone secondary pages
 Route::get('/technologies', function () {
-    return Inertia::render('TechnologiesView', [
+    return view('marketing.pages.technologies', [
         'techCategories' => SiteData::techCategories(),
     ]);
 })->name('technologies');
 
 Route::get('/student-projects', function () {
-    return Inertia::render('StudentProjectsView', [
+    return view('marketing.pages.student-projects', [
         'studentProjects' => SiteData::studentProjects(),
     ]);
 })->name('student-projects');
 
 Route::get('/reviews', function () {
-    return Inertia::render('ReviewsView', [
+    return view('marketing.pages.reviews', [
         'clientTestimonials' => SiteData::clientTestimonials(),
         'studentTestimonials' => SiteData::studentTestimonials(),
     ]);
 })->name('reviews');
 
 Route::get('/resources', function () {
-    return Inertia::render('ResourcesView', [
+    return view('marketing.pages.resources', [
         'resources' => SiteData::resources(),
         'resourceTypes' => SiteData::resourceTypes(),
     ]);
 })->name('resources');
 
 Route::get('/faq', function () {
-    return Inertia::render('FaqView', [
+    return view('marketing.pages.faq', [
         'faqGroups' => SiteData::faqGroups(),
         'allFaqs' => SiteData::allFaqs(),
     ]);
 })->name('faq');
 
 Route::get('/consultation', function () {
-    return Inertia::render('ConsultationView', [
+    return view('marketing.pages.consultation', [
         'services' => SiteData::services(),
     ]);
 })->name('consultation');
 
 Route::get('/careers', function () {
-    return Inertia::render('CareersView', [
+    return view('marketing.pages.careers', [
         'values' => SiteData::values(),
     ]);
 })->name('careers');
 
 Route::get('/contact', [ContactController::class, 'view'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::redirect('/login', '/admin/login')->name('login');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::fallback(function () {
-    return Inertia::render('NotFoundView');
+    return response()->view('marketing.pages.not-found', status: 404);
 })->name('not-found');

@@ -113,6 +113,39 @@ class SiteData
         return null;
     }
 
+    public static function staticServicePage(string $slug): array
+    {
+        return static::file('staticServicePages')[$slug];
+    }
+
+    /** @return array{en: array<string, mixed>, ar: array<string, mixed>}|null */
+    public static function servicePageContent(?string $slug): ?array
+    {
+        return static::file('servicePageContent')['servicePageContent'][$slug] ?? null;
+    }
+
+    /** @return array<string, mixed> */
+    public static function deliverySteps(): array
+    {
+        return static::file('servicePageContent')['deliverySteps'];
+    }
+
+    public static function serviceShowcase(?string $slug): ?array
+    {
+        return static::file('serviceShowcases')[$slug] ?? null;
+    }
+
+    public static function serviceTranslations(?string $slug): ?array
+    {
+        return static::file('serviceArabic')[$slug] ?? null;
+    }
+
+    /** @return array{engineerGroups: array, engineers: array, engineerHiringProcess: array} */
+    public static function engineers(): array
+    {
+        return static::file('engineers');
+    }
+
     public static function site(): array
     {
         return static::file('site');
