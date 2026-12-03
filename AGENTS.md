@@ -32,7 +32,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 ## Frontend Bundling
 
-- If a frontend change doesn't show in the UI or you get a "Unable to locate file in Vite manifest" error, run `npm run build` or ask the user to run `npm run dev` or `composer run dev`.
+- The public site is Blade-rendered. Serve checked-in stylesheets from `public/css`; keep public interactions functional without custom JavaScript assets or a Node/Vite build requirement.
 
 ## Documentation Files
 
@@ -108,29 +108,6 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Test the changed behavior and its important failure modes, but do not add tests beyond them.
 - Read the `testing-best-practices` skill before writing tests.
 
-=== inertia-laravel/core rules ===
-
-# Inertia
-
-- Inertia creates fully client-side rendered SPAs without modern SPA complexity, leveraging existing server-side patterns.
-- Components live in `resources/js/Pages` (unless specified in `vite.config.js`). Use `Inertia::render()` for server-side routing instead of Blade views.
-- ALWAYS use `search-docs` tool for version-specific Inertia documentation and updated code examples.
-- IMPORTANT: Activate `inertia-vue-development` when working with Inertia Vue client-side patterns.
-
-# Inertia v3
-
-- Use all Inertia features from v1, v2, and v3. Check the documentation before making changes to ensure the correct approach.
-- New v3 features: standalone HTTP requests (`useHttp` hook), optimistic updates with automatic rollback, layout props (`useLayoutProps` hook), instant visits, simplified SSR via `@inertiajs/vite` plugin, custom exception handling for error pages.
-- Carried over from v2: deferred props, infinite scroll, merging props, polling, prefetching, once props, flash data.
-- When using deferred props, add an empty state with a pulsing or animated skeleton.
-- Axios has been removed. Use the built-in XHR client with interceptors, or install Axios separately if needed.
-- `Inertia::lazy()` / `LazyProp` has been removed. Use `Inertia::optional()` instead.
-- Prop types (`Inertia::optional()`, `Inertia::defer()`, `Inertia::merge()`) work inside nested arrays with dot-notation paths.
-- SSR works automatically in Vite dev mode with `@inertiajs/vite` - no separate Node.js server needed during development.
-- Event renames: `invalid` is now `httpException`, `exception` is now `networkError`.
-- `router.cancel()` replaced by `router.cancelAll()`.
-- The `future` configuration namespace has been removed - all v2 future options are now always enabled.
-
 === laravel/core rules ===
 
 # Do Things the Laravel Way
@@ -178,19 +155,13 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Rerun a test after each change to it.
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
-=== inertia-vue/core rules ===
-
-# Inertia + Vue
-
-Vue components must have a single root element.
-- IMPORTANT: Activate `inertia-vue-development` when working with Inertia Vue client-side patterns.
-
 </laravel-boost-guidelines>
 
 ## Hostinger shared-hosting workflow
 
 - This application is server-rendered with Laravel Blade and PHP. Do not add a Node.js SSR process or require Node.js to remain running in production.
-- Build Vite assets in local development or CI with `npm ci` and `npm run build`, then deploy `public/build` with the application. Hostinger should serve Laravel's `public` directory.
+- The public site is server-rendered with Blade. Deploy the static stylesheets in `public/css` with the application; public navigation, preference switches, filters, and forms must work without custom JavaScript. Hostinger should serve Laravel's `public` directory. No Node.js process, npm manifest, or Vite build is required in production.
+- Tailwind utility classes are provided by the Tailwind browser CDN from the shared Blade layout, so visitors need access to that CDN. Existing local CSS remains alongside utilities to preserve the established page design.
 - Keep production configuration in Hostinger environment settings. Use HTTPS, `APP_DEBUG=false`, and the correct `APP_URL` and database connection.
 - Deploy database changes with `php artisan migrate --force`. Back up the production database before the first deployment of a schema change.
 

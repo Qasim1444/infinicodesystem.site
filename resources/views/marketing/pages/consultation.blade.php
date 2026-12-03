@@ -9,6 +9,7 @@
     ];
     $timeSlots = ['Morning (9:00 AM – 12:00 PM)', 'Afternoon (12:00 PM – 3:00 PM)', 'Late afternoon (3:00 PM – 6:00 PM)'];
     $methods = ['Email', 'Phone call', 'WhatsApp', 'Video call'];
+    $selectedSubject = old('subject', request()->query('topic'));
 @endphp
 @extends('layouts.marketing', [
     'title' => 'Book a Free Consultation | Infinicode System',
@@ -70,23 +71,20 @@
                     @if (session('success'))
                         <p class="consult-form__success" role="status">{{ session('success') }}</p>
                     @endif
-                    <form method="post" action="{{ route('contact.store') }}" data-contact-form data-consultation="true" data-success-message="Thanks — your request is in. We’ll email you within one business day to confirm a time.">
+                    <form method="post" action="{{ route('contact.store') }}">
                         @csrf
                         <input type="hidden" name="source" value="website-consultation-form">
-                        <input type="hidden" name="event_id" value="">
-                        <input type="hidden" name="event_source_url" value="">
-                        <input type="hidden" name="marketing_consent" value="0">
 
                         <div class="consult-form__row">
                             <div class="field">
                                 <label for="consult-name">Full name <span class="req">*</span></label>
                                 <input id="consult-name" name="name" value="{{ old('name') }}" type="text" class="input @error('name') is-error @enderror" autocomplete="name" required>
-                                <span class="field-error" data-form-error="name" @if (!$errors->has('name')) hidden @endif>{{ $errors->first('name') }}</span>
+                                <span class="field-error" @if (!$errors->has('name')) hidden @endif>{{ $errors->first('name') }}</span>
                             </div>
                             <div class="field">
                                 <label for="consult-email">Email <span class="req">*</span></label>
                                 <input id="consult-email" name="email" value="{{ old('email') }}" type="email" class="input @error('email') is-error @enderror" autocomplete="email" required>
-                                <span class="field-error" data-form-error="email" @if (!$errors->has('email')) hidden @endif>{{ $errors->first('email') }}</span>
+                                <span class="field-error" @if (!$errors->has('email')) hidden @endif>{{ $errors->first('email') }}</span>
                             </div>
                         </div>
 
@@ -104,18 +102,18 @@
                         <div class="field">
                             <label for="consult-topic">What would you like to discuss? <span class="req">*</span></label>
                             <select id="consult-topic" name="subject" class="select @error('subject') is-error @enderror" required>
-                                <option value="" disabled @selected(old('subject') === null)>Select a topic…</option>
+                                <option value="" disabled @selected($selectedSubject === null)>Select a topic…</option>
                                 <optgroup label="Services">
                                     @foreach ($services as $service)
-                                        <option value="{{ $service['title'] }}" @selected(old('subject') === $service['title'])>{{ $service['title'] }}</option>
+                                        <option value="{{ $service['title'] }}" @selected($selectedSubject === $service['title'])>{{ $service['title'] }}</option>
                                     @endforeach
                                 </optgroup>
                                 <optgroup label="Academy">
-                                    <option value="CodeWire Academy — Enrollment" @selected(old('subject') === 'CodeWire Academy — Enrollment')>CodeWire Academy — Enrollment</option>
+                                    <option value="CodeWire Academy — Enrollment" @selected($selectedSubject === 'CodeWire Academy — Enrollment')>CodeWire Academy — Enrollment</option>
                                 </optgroup>
-                                <option value="General enquiry" @selected(old('subject') === 'General enquiry')>General enquiry</option>
+                                <option value="General enquiry" @selected($selectedSubject === 'General enquiry')>General enquiry</option>
                             </select>
-                            <span class="field-error" data-form-error="subject" @if (!$errors->has('subject')) hidden @endif>{{ $errors->first('subject') }}</span>
+                            <span class="field-error" @if (!$errors->has('subject')) hidden @endif>{{ $errors->first('subject') }}</span>
                         </div>
 
                         <div class="consult-form__row">
@@ -146,11 +144,10 @@
                         <div class="field">
                             <label for="consult-message">Tell us a bit more <span class="req">*</span></label>
                             <textarea id="consult-message" name="message" class="textarea @error('message') is-error @enderror" placeholder="Your goals, timeline, budget range or anything else that helps us prepare…" required>{{ old('message') }}</textarea>
-                            <span class="field-error" data-form-error="message" @if (!$errors->has('message')) hidden @endif>{{ $errors->first('message') }}</span>
+                            <span class="field-error" @if (!$errors->has('message')) hidden @endif>{{ $errors->first('message') }}</span>
                         </div>
 
                         <input name="website" class="consult-form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <p class="consult-form__success" data-form-status role="status" aria-live="polite" hidden></p>
                         <button type="submit" class="btn btn--primary btn--lg btn--block">Request My Consultation</button>
                         <p class="consult-form__reassure">We’ll only use your details to arrange this consultation.</p>
                     </form>

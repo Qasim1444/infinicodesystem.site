@@ -5,6 +5,8 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\SitemapController;
 use App\Models\BlogPost;
 use App\Support\SiteData;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -99,10 +101,27 @@ Route::get('/engineers/{slug}', function (string $slug) {
     ]);
 })->name('engineer-detail');
 
-Route::get('/work', function () {
+Route::get('/work', function (Request $request) {
+    $projectCategories = SiteData::projectCategories();
+    $selectedCategory = $request->query('category', 'All');
+
+    if (! in_array($selectedCategory, $projectCategories, true)) {
+        $selectedCategory = 'All';
+    }
+
+    $projects = SiteData::projects();
+
+    if ($selectedCategory !== 'All') {
+        $projects = array_values(array_filter(
+            $projects,
+            static fn (array $project): bool => ($project['category'] ?? null) === $selectedCategory,
+        ));
+    }
+
     return view('marketing.pages.work', [
-        'projects' => SiteData::projects(),
-        'projectCategories' => SiteData::projectCategories(),
+        'projects' => $projects,
+        'projectCategories' => $projectCategories,
+        'selectedCategory' => $selectedCategory,
     ]);
 })->name('work');
 
@@ -153,10 +172,27 @@ Route::get('/reviews', function () {
     ]);
 })->name('reviews');
 
-Route::get('/resources', function () {
+Route::get('/resources', function (Request $request) {
+    $resourceTypes = SiteData::resourceTypes();
+    $selectedType = $request->query('type', 'All');
+
+    if (! in_array($selectedType, $resourceTypes, true)) {
+        $selectedType = 'All';
+    }
+
+    $resources = SiteData::resources();
+
+    if ($selectedType !== 'All') {
+        $resources = array_values(array_filter(
+            $resources,
+            static fn (array $resource): bool => ($resource['type'] ?? null) === $selectedType,
+        ));
+    }
+
     return view('marketing.pages.resources', [
-        'resources' => SiteData::resources(),
-        'resourceTypes' => SiteData::resourceTypes(),
+        'resources' => $resources,
+        'resourceTypes' => $resourceTypes,
+        'selectedType' => $selectedType,
     ]);
 })->name('resources');
 
@@ -181,6 +217,16 @@ Route::get('/careers', function () {
 
 Route::get('/contact', [ContactController::class, 'view'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::post('/preferences', function (Request $request): RedirectResponse {
+    $preferences = $request->validate([
+        'locale' => ['required', 'in:en,ar'],
+        'theme' => ['required', 'in:light,dark'],
+    ]);
+
+    $request->session()->put($preferences);
+
+    return back();
+})->name('preferences.update');
 Route::redirect('/login', '/admin/login')->name('login');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

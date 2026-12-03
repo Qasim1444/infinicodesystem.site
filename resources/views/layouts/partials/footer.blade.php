@@ -1,9 +1,10 @@
+@php($locale = session('locale', 'en'))
 <footer class="footer section--dark">
     <div class="container container--wide">
         <div class="footer__main">
             <div class="footer__brand">
                 @include('components.marketing.site-logo')
-                <p class="footer__desc" data-locale-en="{{ $site['company']['description'] }}" data-locale-ar="نساعد الشركات على تصميم المنتجات الرقمية وبنائها وإطلاقها وتطويرها.">{{ $site['company']['description'] }}</p>
+                <p class="footer__desc">{{ $locale === 'ar' ? 'نساعد الشركات على تصميم المنتجات الرقمية وبنائها وإطلاقها وتطويرها.' : $site['company']['description'] }}</p>
                 <ul class="footer__contact">
                     <li>
                         @include('components.marketing.app-icon', ['name' => 'mail', 'size' => 16])
@@ -40,12 +41,11 @@
             </nav>
         </div>
         <div class="footer__bar">
-            <p>&copy; {{ date('Y') }} {{ $site['company']['name'] }}. <span data-locale-en="All rights reserved." data-locale-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+            <p>&copy; {{ date('Y') }} {{ $site['company']['name'] }}. {{ $locale === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.' }}</p>
             <div class="footer__legal">
-                <a href="/contact" data-locale-en="Privacy Policy" data-locale-ar="سياسة الخصوصية">Privacy Policy</a>
+                <a href="/contact">{{ $locale === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy' }}</a>
                 <span aria-hidden="true">&middot;</span>
-                <a href="/contact" data-locale-en="Terms of Service" data-locale-ar="شروط الخدمة">Terms of Service</a>
-                <button type="button" data-open-consent data-locale-en="Cookie settings" data-locale-ar="إعدادات ملفات تعريف الارتباط">Cookie settings</button>
+                <a href="/contact">{{ $locale === 'ar' ? 'شروط الخدمة' : 'Terms of Service' }}</a>
             </div>
         </div>
     </div>

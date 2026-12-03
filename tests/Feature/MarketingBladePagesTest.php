@@ -95,18 +95,93 @@ class MarketingBladePagesTest extends TestCase
             ->assertDontSee('@inertiaHead', false);
     }
 
-    public function test_homepage_renders_testimonial_slider_content_and_controls(): void
+    public function test_public_layout_loads_static_styles_and_tailwind_without_custom_scripts_or_meta_tracking(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('https://cdn.tailwindcss.com', false)
+            ->assertSee('/css/site.css', false)
+            ->assertSee('/css/pages.css', false)
+            ->assertSee('/css/native-interactions.css', false)
+            ->assertDontSee('/js/site.js', false)
+            ->assertDontSee('/js/marketing-pages.js', false)
+            ->assertSee('name="description"', false)
+            ->assertSee('rel="canonical"', false)
+            ->assertSee('property="og:title"', false)
+            ->assertDontSee('connect.facebook.net', false)
+            ->assertDontSee('fbevents.js', false)
+            ->assertDontSee('build/manifest.json', false);
+    }
+
+    public function test_homepage_renders_testimonials_with_native_scroll_navigation(): void
     {
         $testimonial = SiteData::clientTestimonials()[0];
 
         $this->get('/')
             ->assertOk()
             ->assertSee($testimonial['quote'])
-            ->assertSee($testimonial['location'])
-            ->assertSee('data-testimonial-slider', false)
-            ->assertSee('data-testimonial-previous', false)
-            ->assertSee('data-testimonial-next', false)
-            ->assertSee('data-testimonial-track', false);
+            ->assertSee('class="testi-slider"', false)
+            ->assertSee('href="#testimonial-1"', false)
+            ->assertDontSee('data-testimonial-next', false);
+    }
+
+    public function test_project_category_links_filter_projects_on_the_server(): void
+    {
+        $projects = SiteData::projects();
+        $filteredProject = collect($projects)->first(fn (array $project): bool => ! empty($project['category']));
+        $otherProject = collect($projects)->first(
+            fn (array $project): bool => ($project['category'] ?? null) !== ($filteredProject['category'] ?? null),
+        );
+
+        $this->assertNotNull($filteredProject);
+        $this->assertNotNull($otherProject);
+
+        $response = $this->get(route('work', ['category' => $filteredProject['category']]));
+
+        $response->assertOk()
+            ->assertSee($filteredProject['name'] ?? $filteredProject['title'])
+            ->assertDontSee($otherProject['name'] ?? $otherProject['title']);
+    }
+
+    public function test_resource_type_links_filter_resources_on_the_server(): void
+    {
+        $resources = SiteData::resources();
+        $filteredResource = $resources[0];
+        $otherResource = collect($resources)->first(
+            fn (array $resource): bool => $resource['type'] !== $filteredResource['type'],
+        );
+
+        $this->assertNotNull($otherResource);
+
+        $response = $this->get(route('resources', ['type' => $filteredResource['type']]));
+
+        $response->assertOk()
+            ->assertSee($filteredResource['title'])
+            ->assertDontSee($otherResource['title']);
+    }
+
+    public function test_preferences_change_language_and_theme_server_side(): void
+    {
+        $serviceUrl = route('service-detail', ['slug' => 'web-development']);
+
+        $this->from($serviceUrl)
+            ->post(route('preferences.update'), ['locale' => 'ar', 'theme' => 'dark'])
+            ->assertRedirect($serviceUrl)
+            ->assertSessionHas('locale', 'ar')
+            ->assertSessionHas('theme', 'dark');
+
+        $this->get($serviceUrl)
+            ->assertOk()
+            ->assertSee('<html lang="ar" dir="rtl" data-theme="dark">', false)
+            ->assertSee('تطوير تطبيقات الويب');
+    }
+
+    public function test_preferences_reject_unsupported_language_or_theme_values(): void
+    {
+        $this->from(route('home'))
+            ->post(route('preferences.update'), ['locale' => 'fr', 'theme' => 'dark'])
+            ->assertRedirect(route('home'))
+            ->assertSessionHasErrors('locale');
     }
 
     public function test_home_blog_and_sitemap_render_published_database_posts_only(): void

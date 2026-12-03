@@ -1,0 +1,46 @@
+# Infinicode System
+
+> CodeWire Solutions provides software engineering services for custom web, mobile, SaaS, CRM, ERP, POS, API, and AI products.
+
+Use this file to find the public pages that explain the company, its services, its work, and its educational resources.
+
+## Main pages
+
+- [Home](https://infinicodesystem.site/): Company overview, software services, selected work, and recent articles.
+- [About](https://infinicodesystem.site/about): Company story, values, team, and experience.
+- [Services](https://infinicodesystem.site/services): Software engineering and product delivery services.
+- [Our work](https://infinicodesystem.site/work): Project portfolio and case studies.
+- [Client and student reviews](https://infinicodesystem.site/reviews): Feedback from clients and academy students.
+- [Engineers](https://infinicodesystem.site/engineers): Engineering roles and hiring information.
+- [Careers](https://infinicodesystem.site/careers): Working at CodeWire Solutions and current career information.
+
+## Services
+
+- [Web development](https://infinicodesystem.site/services/web-development)
+- [Mobile app development](https://infinicodesystem.site/services/mobile-development)
+- [UI/UX design](https://infinicodesystem.site/services/ui-ux-design)
+- [AI integration](https://infinicodesystem.site/services/ai-integration)
+- [DevOps and cloud](https://infinicodesystem.site/services/devops-cloud)
+- [Laravel development](https://infinicodesystem.site/services/laravel-development)
+- [React Native development](https://infinicodesystem.site/services/react-native-development)
+- [CRM and ERP development](https://infinicodesystem.site/services/crm-erp-development)
+- [POS and inventory systems](https://infinicodesystem.site/services/pos-inventory)
+- [AI automation](https://infinicodesystem.site/services/ai-automation)
+- [SaaS development](https://infinicodesystem.site/services/saas-development)
+- [API development](https://infinicodesystem.site/services/api-development)
+- [Custom software](https://infinicodesystem.site/services/custom-software)
+
+## Learning and resources
+
+- [CodeWire Academy](https://infinicodesystem.site/academy): Practical technology courses and learning paths.
+- [Student projects](https://infinicodesystem.site/student-projects): Projects created by academy students.
+- [Blog](https://infinicodesystem.site/blog): Software development articles and guides.
+- [Technologies](https://infinicodesystem.site/technologies): Technologies used by the engineering team.
+- [Resources](https://infinicodesystem.site/resources): Guides, checklists, templates, and tools.
+- [Frequently asked questions](https://infinicodesystem.site/faq): Answers about services, delivery, and the academy.
+
+## Contact
+
+- [Contact](https://infinicodesystem.site/contact): Send a project or general enquiry.
+- [Book a consultation](https://infinicodesystem.site/consultation): Request a free project consultation.
+- [Sitemap](https://infinicodesystem.site/sitemap.xml): XML sitemap of public pages and published blog articles.

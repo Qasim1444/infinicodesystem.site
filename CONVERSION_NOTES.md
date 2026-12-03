@@ -1,15 +1,16 @@
-# CodeWire — Vue/Vite SPA → Laravel 13 + Inertia.js Conversion Notes
+# CodeWire — Laravel Blade SSR
 
-## Summary
+## Current architecture
 
-The Vite + Vue 3 + vue-router + Pinia SPA at
-`C:\Users\MCS\Downloads\codewiresulotionstemplatee-main` has been converted into a
-Laravel 13 + Inertia.js (Vue 3) app at `C:\Users\MCS\Downloads\codewire-laravel`.
+The public website is rendered by Laravel Blade using `layouts.marketing`.
+Production stylesheets are served as static files from `public/css`. Public
+navigation, preferences, filters, and contact forms use native HTML/CSS and
+server-rendered responses rather than custom JavaScript files. Tailwind
+utilities are provided by the browser CDN, and production does not require
+Node.js, npm, Vite, Vue, or Inertia.
 
-- `npm run build` succeeds cleanly.
-- `composer install` succeeds cleanly.
-- `php artisan serve` sanity check: all routes below return HTTP 200 and the
-  response contains the Inertia root `<div id="app" ...>`.
+The remaining sections below are historical notes from an earlier Vue/Inertia
+conversion and do not describe the current runtime.
 
 ## Routes created (routes/web.php)
 
@@ -154,16 +155,9 @@ visual design lives. JS vendor globals (Bootstrap's JS bundle, axios on
    classes are wanted later for new admin/back-office screens, `@tailwindcss/vite`
    would need to be reinstalled.
 
-## How to run
+## How to run the current Blade application
 
 ```bash
-cd C:\Users\MCS\Downloads\codewire-laravel
 composer install
-npm install
-npm run build      # production assets
-php artisan serve  # http://127.0.0.1:8000
-
-# or, for local development with HMR:
-npm run dev         # in one terminal
-php artisan serve   # in another
+php artisan serve
 ```

@@ -9,7 +9,7 @@
     $seoTwitterCard = $__env->yieldContent('twitterCard', $twitterCard ?? 'summary_large_image');
 @endphp
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="{{ session('locale', 'en') }}" dir="{{ session('locale', 'en') === 'ar' ? 'rtl' : 'ltr' }}" data-theme="{{ session('theme', 'light') }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,43 +32,16 @@
     @if (! empty($ogImage ?? null))
         <meta property="og:image" content="{{ $ogImage }}">
     @endif
-    <script>
-        try {
-            const theme = localStorage.getItem('site-theme');
-            const locale = localStorage.getItem('site-locale');
-            if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
-            if (locale === 'ar') {
-                document.documentElement.lang = 'ar';
-                document.documentElement.dir = 'rtl';
-            }
-        } catch (error) {
-            // Keep the default theme and language when browser storage is unavailable.
-        }
-    </script>
-    @if ($pixelId = config('services.meta.pixel_id'))
-        <script>
-            window.__META_PIXEL_ID__ = @json($pixelId);
-            window.__META_REQUIRE_CONSENT__ = @json((bool) config('services.meta.require_consent', true));
-            window.__loadMetaPixel__ = function () {
-                if (window.fbq) return;
-                !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-                fbq('init', window.__META_PIXEL_ID__);
-            };
-        </script>
-        @unless (config('services.meta.require_consent', true))
-            <noscript>
-                <img height="1" width="1" style="display:none" alt=""
-                    src="https://www.facebook.com/tr?id={{ $pixelId }}&ev=PageView&noscript=1">
-            </noscript>
-        @endunless
-    @endif
+    @include('layouts.partials.tailwind')
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pages.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/native-interactions.css') }}">
     @yield('head')
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
-    <a class="skip-link" href="#main">Skip to content</a>
+<body class="flex min-h-screen flex-col">
+    <a class="skip-link focus:outline focus:outline-2 focus:outline-offset-2" href="#main">Skip to content</a>
     @include('layouts.partials.header', ['site' => $site])
-    <main id="main">
+    <main id="main" class="flex-1">
         @yield('content')
     </main>
     @include('layouts.partials.footer', ['site' => $site])
@@ -85,6 +58,5 @@
         </svg>
         <span class="wa-widget__tooltip">Chat on WhatsApp</span>
     </a>
-    @include('layouts.partials.cookie-consent')
 </body>
 </html>

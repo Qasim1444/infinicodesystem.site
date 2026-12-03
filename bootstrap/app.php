@@ -1,9 +1,7 @@
 <?php
 
-use App\Support\MarketingConsent;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
-use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -15,13 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
             require __DIR__.'/../routes/ai.php';
         },
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-        // The consent cookie is written by the browser (resources/js/consent.js)
-        // and read by both sides, so it must not be encrypted.
-        $middleware->encryptCookies(except: [
-            MarketingConsent::COOKIE,
-        ]);
-    })
+    ->withMiddleware()
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),

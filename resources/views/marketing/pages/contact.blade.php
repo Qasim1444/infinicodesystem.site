@@ -1,6 +1,7 @@
 @php
     $siteData = \App\Support\SiteData::site();
     $contact = $siteData['contact'];
+    $selectedSubject = old('subject', request()->query('topic'));
 @endphp
 @extends('layouts.marketing', [
     'title' => 'Contact | Infinicode System',
@@ -32,23 +33,20 @@
                     @if (session('success'))
                         <p class="contact-form__success" role="status">{{ session('success') }}</p>
                     @endif
-                    <form method="post" action="{{ route('contact.store') }}" data-contact-form data-success-message="Thanks — your message is on its way. We’ll reply within one business day.">
+                    <form method="post" action="{{ route('contact.store') }}">
                         @csrf
                         <input type="hidden" name="source" value="website-contact-form">
-                        <input type="hidden" name="event_id" value="">
-                        <input type="hidden" name="event_source_url" value="">
-                        <input type="hidden" name="marketing_consent" value="0">
 
                         <div class="contact-form__row">
                             <div class="field">
                                 <label for="contact-name">Full name <span class="req">*</span></label>
                                 <input id="contact-name" name="name" value="{{ old('name') }}" type="text" class="input @error('name') is-error @enderror" autocomplete="name" required>
-                                <span class="field-error" data-form-error="name" @if (!$errors->has('name')) hidden @endif>{{ $errors->first('name') }}</span>
+                                <span class="field-error" @if (!$errors->has('name')) hidden @endif>{{ $errors->first('name') }}</span>
                             </div>
                             <div class="field">
                                 <label for="contact-email">Email <span class="req">*</span></label>
                                 <input id="contact-email" name="email" value="{{ old('email') }}" type="email" class="input @error('email') is-error @enderror" autocomplete="email" required>
-                                <span class="field-error" data-form-error="email" @if (!$errors->has('email')) hidden @endif>{{ $errors->first('email') }}</span>
+                                <span class="field-error" @if (!$errors->has('email')) hidden @endif>{{ $errors->first('email') }}</span>
                             </div>
                         </div>
 
@@ -69,25 +67,24 @@
                                 <option value="" disabled @selected(old('subject') === null)>Select an option…</option>
                                 <optgroup label="Services">
                                     @foreach ($services as $service)
-                                        <option value="{{ $service['title'] }}" @selected(old('subject') === $service['title'])>{{ $service['title'] }}</option>
+                                        <option value="{{ $service['title'] }}" @selected($selectedSubject === $service['title'])>{{ $service['title'] }}</option>
                                     @endforeach
                                 </optgroup>
                                 <optgroup label="Academy">
-                                    <option value="CodeWire Academy — Enrollment" @selected(old('subject') === 'CodeWire Academy — Enrollment')>CodeWire Academy — Enrollment</option>
+                                    <option value="CodeWire Academy — Enrollment" @selected($selectedSubject === 'CodeWire Academy — Enrollment')>CodeWire Academy — Enrollment</option>
                                 </optgroup>
-                                <option value="General enquiry" @selected(old('subject') === 'General enquiry')>General enquiry</option>
+                                <option value="General enquiry" @selected($selectedSubject === 'General enquiry')>General enquiry</option>
                             </select>
-                            <span class="field-error" data-form-error="subject" @if (!$errors->has('subject')) hidden @endif>{{ $errors->first('subject') }}</span>
+                            <span class="field-error" @if (!$errors->has('subject')) hidden @endif>{{ $errors->first('subject') }}</span>
                         </div>
 
                         <div class="field">
                             <label for="contact-message">Message <span class="req">*</span></label>
                             <textarea id="contact-message" name="message" class="textarea @error('message') is-error @enderror" placeholder="A few lines about your project, goals or timeline…" required>{{ old('message') }}</textarea>
-                            <span class="field-error" data-form-error="message" @if (!$errors->has('message')) hidden @endif>{{ $errors->first('message') }}</span>
+                            <span class="field-error" @if (!$errors->has('message')) hidden @endif>{{ $errors->first('message') }}</span>
                         </div>
 
                         <input name="website" class="contact-form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <p class="contact-form__success" data-form-status role="status" aria-live="polite" hidden></p>
                         <button type="submit" class="btn btn--primary btn--lg btn--block">Send Message</button>
                     </form>
                 </div>

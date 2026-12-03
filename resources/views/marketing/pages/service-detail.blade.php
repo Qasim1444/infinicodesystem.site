@@ -33,6 +33,9 @@
             $featuresEn = $service['features'] ?? [];
             $featuresAr = $serviceArabic['features'] ?? $featuresEn;
             $relatedServices = collect($services ?? [])->where('slug', '!=', $slug)->take(3);
+            $localized = static fn (string $english, ?string $arabic = null): string => session('locale', 'en') === 'ar'
+                ? ($arabic ?? $english)
+                : $english;
         @endphp
 
         <main class="service-detail service-detail--{{ $slug }}">
@@ -40,31 +43,31 @@
                 <div class="service-hero__glow" aria-hidden="true"></div>
                 <div class="container">
                     <nav class="breadcrumbs" aria-label="Breadcrumb" data-reveal>
-                        <a href="{{ route('home') }}" data-locale-en="Home" data-locale-ar="الرئيسية">Home</a>
+                        <a href="{{ route('home') }}">{{ $localized('Home', 'الرئيسية') }}</a>
                         <span class="sep">/</span>
-                        <a href="{{ route('services') }}" data-locale-en="Services" data-locale-ar="الخدمات">Services</a>
+                        <a href="{{ route('services') }}">{{ $localized('Services', 'الخدمات') }}</a>
                         <span class="sep">/</span>
-                        <span aria-current="page" data-locale-en="{{ $service['title'] }}" data-locale-ar="{{ $arabicTitles[$slug] ?? $service['title'] }}">{{ $service['title'] }}</span>
+                        <span aria-current="page">{{ $localized($service['title'], $arabicTitles[$slug] ?? $service['title']) }}</span>
                     </nav>
 
                     <div class="service-hero__grid">
                         <div class="service-hero__copy">
                             <span class="service-kicker" data-reveal>
                                 <x-marketing.app-icon :name="$service['icon'] ?? 'code'" :size="17" />
-                                <span data-locale-en="{{ $showcaseEn['eyebrow'] ?? 'Our services' }}" data-locale-ar="{{ $showcaseAr['eyebrow'] ?? ($showcaseEn['eyebrow'] ?? 'Our services') }}">{{ $showcaseEn['eyebrow'] ?? 'Our services' }}</span>
+                                <span>{{ $localized($showcaseEn['eyebrow'] ?? 'Our services', $showcaseAr['eyebrow'] ?? ($showcaseEn['eyebrow'] ?? 'Our services')) }}</span>
                             </span>
                             <h1 class="display" data-reveal="60">
-                                <span data-locale-en="{{ $showcaseEn['heading'] ?? $service['title'] }}" data-locale-ar="{{ $showcaseAr['heading'] ?? ($showcaseEn['heading'] ?? $service['title']) }}">{{ $showcaseEn['heading'] ?? $service['title'] }}</span>
+                                <span>{{ $localized($showcaseEn['heading'] ?? $service['title'], $showcaseAr['heading'] ?? ($showcaseEn['heading'] ?? $service['title'])) }}</span>
                             </h1>
                             <p class="lead" data-reveal="120">
-                                <span data-locale-en="{{ $showcaseEn['description'] ?? $service['short'] }}" data-locale-ar="{{ $showcaseAr['description'] ?? ($showcaseEn['description'] ?? $service['short']) }}">{{ $showcaseEn['description'] ?? $service['short'] }}</span>
+                                <span>{{ $localized($showcaseEn['description'] ?? $service['short'], $showcaseAr['description'] ?? ($showcaseEn['description'] ?? $service['short'])) }}</span>
                             </p>
                             <div class="btn-group" data-reveal="180">
                                 <a href="{{ route('consultation') }}#book" class="btn btn--primary btn--lg">
-                                    <span data-locale-en="Plan this service" data-locale-ar="ناقش هذه الخدمة">Plan this service</span>
+                                    <span>{{ $localized('Plan this service', 'ناقش هذه الخدمة') }}</span>
                                     <span class="icon-arrow"><x-marketing.app-icon name="arrow-right" /></span>
                                 </a>
-                                <a href="{{ route('work') }}" class="btn btn--ghost btn--lg" data-locale-en="See our work" data-locale-ar="شاهد أعمالنا">See our work</a>
+                                <a href="{{ route('work') }}" class="btn btn--ghost btn--lg">{{ $localized('See our work', 'شاهد أعمالنا') }}</a>
                             </div>
                         </div>
                         <div class="service-hero__visual" data-reveal="100">
@@ -80,8 +83,8 @@
                         <div class="service-metrics" data-reveal="220">
                             @foreach ($showcaseEn['metrics'] as $index => $metric)
                                 <article class="service-metric">
-                                    <strong data-locale-en="{{ $metric[0] }}" data-locale-ar="{{ $showcaseAr['metrics'][$index][0] ?? $metric[0] }}">{{ $metric[0] }}</strong>
-                                    <span data-locale-en="{{ $metric[1] }}" data-locale-ar="{{ $showcaseAr['metrics'][$index][1] ?? $metric[1] }}">{{ $metric[1] }}</span>
+                                    <strong>{{ $localized($metric[0], $showcaseAr['metrics'][$index][0] ?? $metric[0]) }}</strong>
+                                    <span>{{ $localized($metric[1], $showcaseAr['metrics'][$index][1] ?? $metric[1]) }}</span>
                                 </article>
                             @endforeach
                         </div>
@@ -92,17 +95,17 @@
             <section class="section service-story">
                 <div class="container service-story__grid">
                     <div class="service-story__intro" data-reveal>
-                        <span class="section-eyebrow" data-locale-en="The opportunity" data-locale-ar="الفرصة">The opportunity</span>
-                        <h2 data-locale-en="{{ $showcaseEn['sectionTitle'] ?? $service['title'] }}" data-locale-ar="{{ $showcaseAr['sectionTitle'] ?? ($showcaseEn['sectionTitle'] ?? $service['title']) }}">{{ $showcaseEn['sectionTitle'] ?? $service['title'] }}</h2>
-                        <p data-locale-en="{{ $showcaseEn['sectionCopy'] ?? $service['solution'] }}" data-locale-ar="{{ $showcaseAr['sectionCopy'] ?? ($showcaseEn['sectionCopy'] ?? $service['solution']) }}">{{ $showcaseEn['sectionCopy'] ?? $service['solution'] }}</p>
-                        <p class="service-story__overview" data-locale-en="{{ $contentEn['overview'] ?? $service['short'] }}" data-locale-ar="{{ $contentAr['overview'] ?? ($contentEn['overview'] ?? $service['short']) }}">{{ $contentEn['overview'] ?? $service['short'] }}</p>
+                        <span class="section-eyebrow">{{ $localized('The opportunity', 'الفرصة') }}</span>
+                        <h2>{{ $localized($showcaseEn['sectionTitle'] ?? $service['title'], $showcaseAr['sectionTitle'] ?? ($showcaseEn['sectionTitle'] ?? $service['title'])) }}</h2>
+                        <p>{{ $localized($showcaseEn['sectionCopy'] ?? $service['solution'], $showcaseAr['sectionCopy'] ?? ($showcaseEn['sectionCopy'] ?? $service['solution'])) }}</p>
+                        <p class="service-story__overview">{{ $localized($contentEn['overview'] ?? $service['short'], $contentAr['overview'] ?? ($contentEn['overview'] ?? $service['short'])) }}</p>
                     </div>
                     <div class="service-outcomes" data-reveal="100">
-                        <h3 data-locale-en="What changes for your team" data-locale-ar="ما الذي سيتغير لفريقك">What changes for your team</h3>
+                        <h3>{{ $localized('What changes for your team', 'ما الذي سيتغير لفريقك') }}</h3>
                         @foreach ($contentEn['outcomes'] ?? [] as $index => $outcome)
                             <article class="service-outcome">
                                 <span>{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                                <p data-locale-en="{{ $outcome }}" data-locale-ar="{{ $contentAr['outcomes'][$index] ?? $outcome }}">{{ $outcome }}</p>
+                                <p>{{ $localized($outcome, $contentAr['outcomes'][$index] ?? $outcome) }}</p>
                                 <x-marketing.app-icon name="arrow-up-right" :size="18" />
                             </article>
                         @endforeach
@@ -113,11 +116,11 @@
             <section class="section service-capabilities surface-elev">
                 <div class="container service-capabilities__grid">
                     <div class="service-capabilities__heading" data-reveal>
-                        <span class="section-eyebrow" data-locale-en="What we deliver" data-locale-ar="ما نقدمه">What we deliver</span>
-                        <h2 data-locale-en="The right capabilities for this work" data-locale-ar="القدرات المناسبة لهذا العمل">The right capabilities for this work</h2>
-                        <p data-locale-en="{{ $service['solution'] }}" data-locale-ar="{{ $serviceArabic['solution'] ?? $service['solution'] }}">{{ $service['solution'] }}</p>
+                        <span class="section-eyebrow">{{ $localized('What we deliver', 'ما نقدمه') }}</span>
+                        <h2>{{ $localized('The right capabilities for this work', 'القدرات المناسبة لهذا العمل') }}</h2>
+                        <p>{{ $localized($service['solution'], $serviceArabic['solution'] ?? $service['solution']) }}</p>
                         <div class="service-capabilities__stack">
-                            <span data-locale-en="Typical technologies" data-locale-ar="تقنيات مستخدمة">Typical technologies</span>
+                            <span>{{ $localized('Typical technologies', 'تقنيات مستخدمة') }}</span>
                             <div class="cluster">
                                 @foreach ($service['tech'] ?? [] as $technology)
                                     <span class="tag">{{ $technology }}</span>
@@ -130,7 +133,7 @@
                             <article class="capability-card">
                                 <span class="capability-card__number">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
                                 <x-marketing.app-icon :name="['layers', 'zap', 'target', 'shield-check', 'layout', 'cpu'][$index % 6]" :size="20" />
-                                <h3 data-locale-en="{{ $feature }}" data-locale-ar="{{ $featuresAr[$index] ?? $feature }}">{{ $feature }}</h3>
+                                <h3>{{ $localized($feature, $featuresAr[$index] ?? $feature) }}</h3>
                             </article>
                         @endforeach
                     </div>
@@ -141,18 +144,18 @@
                 <div class="container">
                     <div class="service-approach__head" data-reveal>
                         <div>
-                            <span class="section-eyebrow" data-locale-en="A tailored approach" data-locale-ar="نهج مخصص">A tailored approach</span>
-                            <h2 data-locale-en="{{ $showcaseEn['sectionTitle'] ?? 'A clear plan for the work' }}" data-locale-ar="{{ $showcaseAr['sectionTitle'] ?? ($showcaseEn['sectionTitle'] ?? 'A clear plan for the work') }}">{{ $showcaseEn['sectionTitle'] ?? 'A clear plan for the work' }}</h2>
+                            <span class="section-eyebrow">{{ $localized('A tailored approach', 'نهج مخصص') }}</span>
+                            <h2>{{ $localized($showcaseEn['sectionTitle'] ?? 'A clear plan for the work', $showcaseAr['sectionTitle'] ?? ($showcaseEn['sectionTitle'] ?? 'A clear plan for the work')) }}</h2>
                         </div>
-                        <p data-locale-en="We shape the plan around the risks, users and systems specific to this service." data-locale-ar="نصمم الخطة وفق المخاطر والمستخدمين والأنظمة الخاصة بهذه الخدمة.">We shape the plan around the risks, users and systems specific to this service.</p>
+                        <p>{{ $localized('We shape the plan around the risks, users and systems specific to this service.', 'نصمم الخطة وفق المخاطر والمستخدمين والأنظمة الخاصة بهذه الخدمة.') }}</p>
                     </div>
                     <div class="service-steps service-steps--{{ $slug }}">
                         @foreach ($showcaseEn['steps'] ?? [] as $index => $step)
                             <article class="service-step" data-reveal="{{ $index * 70 }}">
                                 <span class="service-step__number">{{ $step[0] }}</span>
                                 <div>
-                                    <h3 data-locale-en="{{ $step[1] }}" data-locale-ar="{{ $showcaseAr['steps'][$index][1] ?? $step[1] }}">{{ $step[1] }}</h3>
-                                    <p data-locale-en="{{ $step[2] }}" data-locale-ar="{{ $showcaseAr['steps'][$index][2] ?? $step[2] }}">{{ $step[2] }}</p>
+                                    <h3>{{ $localized($step[1], $showcaseAr['steps'][$index][1] ?? $step[1]) }}</h3>
+                                    <p>{{ $localized($step[2], $showcaseAr['steps'][$index][2] ?? $step[2]) }}</p>
                                 </div>
                                 @if ($index < count($showcaseEn['steps'] ?? []) - 1)
                                     <span class="service-step__connector"><x-marketing.app-icon name="arrow-right" :size="17" /></span>
@@ -162,12 +165,12 @@
                     </div>
                     @if (! empty($contentEn['useCases']))
                         <div class="service-uses" data-reveal="180">
-                            <span data-locale-en="Typical project fit" data-locale-ar="أمثلة على المشاريع المناسبة">Typical project fit</span>
+                            <span>{{ $localized('Typical project fit', 'أمثلة على المشاريع المناسبة') }}</span>
                             <ul>
                                 @foreach ($contentEn['useCases'] as $index => $useCase)
                                     <li>
                                         <x-marketing.app-icon name="check-circle" :size="17" />
-                                        <span data-locale-en="{{ $useCase }}" data-locale-ar="{{ $contentAr['useCases'][$index] ?? $useCase }}">{{ $useCase }}</span>
+                                        <span>{{ $localized($useCase, $contentAr['useCases'][$index] ?? $useCase) }}</span>
                                     </li>
                                 @endforeach
                             </ul>
@@ -180,18 +183,18 @@
                 <section class="section service-faq surface-elev">
                     <div class="container service-faq__grid">
                         <div>
-                            <span class="section-eyebrow" data-locale-en="Service questions" data-locale-ar="أسئلة حول الخدمة">Service questions</span>
-                            <h2 data-locale-en="Details before you decide" data-locale-ar="تفاصيل تساعدك على اتخاذ القرار">Details before you decide</h2>
-                            <p data-locale-en="Tell us where you are today and we’ll help you choose a sensible next step." data-locale-ar="أخبرنا عن وضعك الحالي وسنساعدك في اختيار الخطوة المناسبة.">Tell us where you are today and we’ll help you choose a sensible next step.</p>
+                            <span class="section-eyebrow">{{ $localized('Service questions', 'أسئلة حول الخدمة') }}</span>
+                            <h2>{{ $localized('Details before you decide', 'تفاصيل تساعدك على اتخاذ القرار') }}</h2>
+                            <p>{{ $localized('Tell us where you are today and we’ll help you choose a sensible next step.', 'أخبرنا عن وضعك الحالي وسنساعدك في اختيار الخطوة المناسبة.') }}</p>
                         </div>
                         <div class="service-faq__items">
                             @foreach ($contentEn['faqs'] as $index => $faq)
                                 <details class="service-faq__item">
                                     <summary>
-                                        <span data-locale-en="{{ $faq['question'] }}" data-locale-ar="{{ $contentAr['faqs'][$index]['question'] ?? $faq['question'] }}">{{ $faq['question'] }}</span>
+                                        <span>{{ $localized($faq['question'], $contentAr['faqs'][$index]['question'] ?? $faq['question']) }}</span>
                                         <x-marketing.app-icon name="plus" :size="18" />
                                     </summary>
-                                    <p data-locale-en="{{ $faq['answer'] }}" data-locale-ar="{{ $contentAr['faqs'][$index]['answer'] ?? $faq['answer'] }}">{{ $faq['answer'] }}</p>
+                                    <p>{{ $localized($faq['answer'], $contentAr['faqs'][$index]['answer'] ?? $faq['answer']) }}</p>
                                 </details>
                             @endforeach
                         </div>
@@ -204,11 +207,11 @@
                     <div class="container">
                         <div class="service-related__head">
                             <div>
-                                <span class="section-eyebrow" data-locale-en="Connected expertise" data-locale-ar="خبرات تكمل بعضها">Connected expertise</span>
-                                <h2 data-locale-en="Services that pair well with this" data-locale-ar="خدمات تكمل هذه الخدمة">Services that pair well with this</h2>
+                                <span class="section-eyebrow">{{ $localized('Connected expertise', 'خبرات تكمل بعضها') }}</span>
+                                <h2>{{ $localized('Services that pair well with this', 'خدمات تكمل هذه الخدمة') }}</h2>
                             </div>
                             <a href="{{ route('services') }}" class="link-arrow">
-                                <span data-locale-en="All services" data-locale-ar="جميع الخدمات">All services</span>
+                                <span>{{ $localized('All services', 'جميع الخدمات') }}</span>
                                 <x-marketing.app-icon name="arrow-right" />
                             </a>
                         </div>
@@ -218,7 +221,7 @@
                                     <x-marketing.app-icon :name="$relatedService['icon'] ?? 'code'" />
                                     <h3>{{ $relatedService['title'] }}</h3>
                                     <p>{{ $relatedService['short'] }}</p>
-                                    <span class="link-arrow" data-locale-en="Explore service" data-locale-ar="استكشف الخدمة">Explore service</span>
+                                    <span class="link-arrow">{{ $localized('Explore service', 'استكشف الخدمة') }}</span>
                                 </a>
                             @endforeach
                         </div>
