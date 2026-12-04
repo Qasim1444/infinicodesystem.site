@@ -4,6 +4,7 @@ namespace App\Mcp\Tools\Concerns;
 
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
+use App\Models\BlogTag;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Laravel\Mcp\Request;
@@ -56,6 +57,38 @@ trait ValidatesBlogDraftInput
             'name' => $name,
             'slug' => $slug,
         ])->id;
+    }
+
+    /** @param array<int, string>|null $names */
+    private function tagIds(?array $names): array
+    {
+        return collect($names ?? [])
+            ->map(static fn (string $name): string => trim($name))
+            ->filter()
+            ->unique(fn (string $name): string => Str::lower($name))
+            ->map(function (string $name): int {
+                $tag = BlogTag::query()->where('name', $name)->first();
+
+                if ($tag !== null) {
+                    return $tag->id;
+                }
+
+                $baseSlug = Str::slug($name) ?: 'tag';
+                $slug = $baseSlug;
+                $suffix = 2;
+
+                while (BlogTag::query()->where('slug', $slug)->exists()) {
+                    $slug = "{$baseSlug}-{$suffix}";
+                    $suffix++;
+                }
+
+                return BlogTag::query()->create([
+                    'name' => $name,
+                    'slug' => $slug,
+                ])->id;
+            })
+            ->values()
+            ->all();
     }
 
     private function uniqueSlug(string $slug): string

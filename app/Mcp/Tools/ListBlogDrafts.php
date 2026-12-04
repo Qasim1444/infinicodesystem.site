@@ -9,14 +9,14 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 
-#[Description('List the latest blog drafts. Published posts are never returned by this tool.')]
+#[Description('List the latest blog drafts with their database-backed category and tags. Published posts are never returned by this tool.')]
 class ListBlogDrafts extends Tool
 {
     public function handle(Request $request): Response
     {
         $drafts = BlogPost::query()
             ->draft()
-            ->with('category:id,name')
+            ->with(['category:id,name', 'blogTags:id,name'])
             ->latest('id')
             ->limit(50)
             ->get(['id', 'title', 'slug', 'excerpt', 'category_id', 'updated_at'])
@@ -26,6 +26,7 @@ class ListBlogDrafts extends Tool
                 'slug' => $post->slug,
                 'excerpt' => $post->excerpt,
                 'category' => $post->category?->name,
+                'tags' => $post->blogTags->pluck('name')->values()->all(),
                 'updated_at' => $post->updated_at?->toIso8601String(),
             ])
             ->all();

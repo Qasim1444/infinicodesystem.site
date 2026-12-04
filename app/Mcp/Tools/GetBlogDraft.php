@@ -10,7 +10,7 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 
-#[Description('Read one blog draft by its current slug. Published posts are not accessible through this tool.')]
+#[Description('Read one blog draft by its current slug, including its database category and tags. Published posts are not accessible through this tool.')]
 class GetBlogDraft extends Tool
 {
     use ValidatesBlogDraftInput;
@@ -27,7 +27,7 @@ class GetBlogDraft extends Tool
 
         $post = BlogPost::query()
             ->draft()
-            ->with('category:id,name')
+            ->with(['category:id,name', 'blogTags:id,name'])
             ->where('slug', $data['slug'])
             ->first();
 
@@ -41,6 +41,7 @@ class GetBlogDraft extends Tool
             'excerpt' => $post->excerpt,
             'content' => $post->content,
             'category' => $post->category?->name,
+            'tags' => $post->blogTags->pluck('name')->values()->all(),
             'meta_title' => $post->meta_title,
             'meta_description' => $post->meta_description,
         ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
@@ -49,9 +50,7 @@ class GetBlogDraft extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'slug' => $schema->string()
-                ->description('The exact slug of the draft to read.')
-                ->required(),
+            'slug' => $schema->string()->description('The exact slug of the draft.')->required(),
         ];
     }
 }
