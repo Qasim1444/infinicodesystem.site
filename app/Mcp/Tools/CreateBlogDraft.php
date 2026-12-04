@@ -11,7 +11,6 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 
-
 class CreateBlogDraft extends Tool
 {
     use ValidatesBlogDraftInput;

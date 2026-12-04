@@ -19,5 +19,16 @@ use Laravel\Mcp\Server\Tool;
 class BlogServer extends Server
 {
     /** @var array<int, class-string<Tool>> */
+<<<<<<< HEAD
     protected array $tools = [ListBlogDrafts::class, GetBlogDraft::class, CreateBlogDraft::class, UpdateBlogDraft::class, ManageBlogTaxonomy::class];
 }
+=======
+    protected array $tools = [
+        ListBlogDrafts::class,
+        GetBlogDraft::class,
+        CreateBlogDraft::class,
+        UpdateBlogDraft::class,
+        ManageBlogTaxonomy::class,
+    ];
+}
+>>>>>>> c7353ba5b02cf086b1644e443fda7a593ab63559

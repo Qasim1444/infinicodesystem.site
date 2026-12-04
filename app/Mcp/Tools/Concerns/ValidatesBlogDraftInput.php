@@ -40,6 +40,38 @@ trait ValidatesBlogDraftInput
         })->values()->all();
     }
 
+    /** @param array<int, string>|null $names */
+    private function tagIds(?array $names): array
+    {
+        return collect($names ?? [])
+            ->map(static fn (string $name): string => trim($name))
+            ->filter()
+            ->unique(fn (string $name): string => Str::lower($name))
+            ->map(function (string $name): int {
+                $tag = BlogTag::query()->where('name', $name)->first();
+
+                if ($tag !== null) {
+                    return $tag->id;
+                }
+
+                $baseSlug = Str::slug($name) ?: 'tag';
+                $slug = $baseSlug;
+                $suffix = 2;
+
+                while (BlogTag::query()->where('slug', $slug)->exists()) {
+                    $slug = "{$baseSlug}-{$suffix}";
+                    $suffix++;
+                }
+
+                return BlogTag::query()->create([
+                    'name' => $name,
+                    'slug' => $slug,
+                ])->id;
+            })
+            ->values()
+            ->all();
+    }
+
     private function uniqueSlug(string $slug): string
     {
         $baseSlug = Str::slug($slug) ?: 'draft'; $candidate = $baseSlug; $suffix = 2;
