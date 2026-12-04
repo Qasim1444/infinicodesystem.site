@@ -10,7 +10,6 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 
-#[Description('Read one blog draft by its current slug, including its database category and tags. Published posts are not accessible through this tool.')]
 class GetBlogDraft extends Tool
 {
     use ValidatesBlogDraftInput;

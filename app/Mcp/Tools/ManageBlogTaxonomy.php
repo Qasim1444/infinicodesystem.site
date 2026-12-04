@@ -12,7 +12,7 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 
-#[Description('List or create blog categories and tags using the existing categories and tags database tables. Deletion is not supported.')]
+
 class ManageBlogTaxonomy extends Tool
 {
     public function handle(Request $request): Response

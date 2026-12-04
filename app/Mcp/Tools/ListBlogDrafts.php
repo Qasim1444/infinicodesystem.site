@@ -9,7 +9,7 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 
-#[Description('List the latest blog drafts with their database-backed category and tags. Published posts are never returned by this tool.')]
+
 class ListBlogDrafts extends Tool
 {
     public function handle(Request $request): Response

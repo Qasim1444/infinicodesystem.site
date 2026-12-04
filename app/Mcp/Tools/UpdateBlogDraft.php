@@ -10,7 +10,7 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 
-#[Description('Update fields on an existing blog draft. Categories and tags are resolved against the database. Published posts cannot be modified by this tool.')]
+
 class UpdateBlogDraft extends Tool
 {
     use ValidatesBlogDraftInput;

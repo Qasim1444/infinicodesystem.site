@@ -10,7 +10,6 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 
-#[Description('Permanently delete one blog draft by its current slug. Set confirm to true to proceed. Published posts cannot be deleted through this tool.')]
 class DeleteBlogDraft extends Tool
 {
     use ValidatesBlogDraftInput;
