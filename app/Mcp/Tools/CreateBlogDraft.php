@@ -11,7 +11,7 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 
-#[Description('Create a blog draft for administrator review. Categories and tags are resolved against the database and created when missing. This tool cannot publish or feature posts.')]
+
 class CreateBlogDraft extends Tool
 {
     use ValidatesBlogDraftInput;
