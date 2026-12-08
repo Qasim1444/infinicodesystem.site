@@ -2,7 +2,8 @@
   "private": true,
   "scripts": {
     "build:css": "tailwindcss -i ./resources/css/tailwind.css -o ./public/css/tailwind.css --minify",
-    "build": "npm run build:css"
+    "build:marketing-css": "node ./scripts/build-marketing-css.js",
+    "build": "npm run build:css && npm run build:marketing-css"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"

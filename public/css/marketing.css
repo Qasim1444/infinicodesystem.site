@@ -1,7 +1,6 @@
-﻿
 /* source: resources/css/styles/tokens.css */
 /* ============================================================
-   Infinicode System â€” Design Tokens
+   Infinicode System — Design Tokens
    Brand: Midnight navy foundation + electric blue and cyan accents
    ============================================================ */
 
@@ -127,7 +126,7 @@
 
 /* source: resources/css/styles/base.css */
 /* ============================================================
-   Infinicode System â€” Base / Reset
+   Infinicode System — Base / Reset
    ============================================================ */
 
 *,
@@ -226,7 +225,7 @@ select {
   background: #9fb4d3;
 }
 
-/* Focus visibility â€” accessibility */
+/* Focus visibility — accessibility */
 :focus-visible {
   outline: 2px solid var(--yellow);
   outline-offset: 3px;
@@ -270,7 +269,7 @@ select {
 
 /* source: resources/css/styles/utilities.css */
 /* ============================================================
-   Infinicode System â€” Utilities & Shared Components
+   Infinicode System — Utilities & Shared Components
    ============================================================ */
 
 /* ---------- Layout ---------- */
@@ -315,7 +314,7 @@ select {
 .section--light .lead, .section--white .lead { color: var(--text-ink-muted); }
 
 /* Dark section: re-declares semantic tokens to dark within its subtree
-   (footer, final CTA band, any opt-in dark hero) â€” components adapt with no per-file edits. */
+   (footer, final CTA band, any opt-in dark hero) — components adapt with no per-file edits. */
 .section--dark,
 .surface-dark {
   --bg-base: #06112c;
@@ -522,7 +521,7 @@ select {
   color: var(--text-ink-body);
 }
 
-/* "SAMPLE â€” replace" flag for placeholder content */
+/* "SAMPLE — replace" flag for placeholder content */
 .sample-flag {
   display: inline-flex;
   align-items: center;
@@ -634,7 +633,7 @@ select {
   letter-spacing: var(--ls-tight);
 }
 
-/* Icon tile â€” ink chip with a blue icon; dark sections use a soft blue tint. */
+/* Icon tile — ink chip with a blue icon; dark sections use a soft blue tint. */
 .icon-tile {
   display: inline-flex;
   align-items: center;
@@ -761,7 +760,7 @@ select {
 }
 
 /* source: resources/css/marketing-layout.css */
-
+﻿
 .header {
   background-color: rgba(6, 17, 44, 0.97);
   position: fixed;
@@ -2224,7 +2223,7 @@ html[dir='rtl'] .wa-widget {
 
 /* Home page */
 /* ================================================================
-   HERO Ã¢â‚¬â€ Two-column layout
+   HERO â€” Two-column layout
    Left: text content  |  Right: animated dashboard visual
    Background untouched (inherits from page)
    ================================================================ */
@@ -2291,7 +2290,7 @@ html[dir='rtl'] .wa-widget {
   overflow: hidden; /* prevent chips from creating horizontal scroll / red lines */
 }
 
-/* Large ghost numeral Ã¢â‚¬â€ background anchor */
+/* Large ghost numeral â€” background anchor */
 .hv-numeral {
   position: absolute;
   inset: 0;
@@ -2329,7 +2328,7 @@ html[dir='rtl'] .wa-widget {
   to   { transform: rotate(360deg); }
 }
 
-/* Stat chips Ã¢â‚¬â€ positioned at 4 compass points */
+/* Stat chips â€” positioned at 4 compass points */
 .hv-chip {
   position: absolute;
   display: flex;
@@ -3944,4 +3943,3 @@ html[dir='rtl'] .wa-widget {
   font-size: 14px;
   line-height: 1;
 }
-

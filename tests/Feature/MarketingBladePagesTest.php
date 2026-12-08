@@ -102,6 +102,7 @@ class MarketingBladePagesTest extends TestCase
             ->assertSee('/css/tailwind.css', false)
             ->assertSee('/css/site.css', false)
             ->assertSee('/css/pages.css', false)
+            ->assertSee('/css/marketing.css', false)
             ->assertSee('/css/native-interactions.css', false)
             ->assertDontSee('/js/site.js', false)
             ->assertDontSee('/js/marketing-pages.js', false)
