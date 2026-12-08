@@ -36,7 +36,6 @@ input, textarea, select, button { max-width: 100%; }
   .btn-group > .btn, .hero-actions > a, .hero-actions > button, .landing-hero__actions > a, .landing-hero__actions > button { width: 100%; justify-content: center; }
   .header__inner .logo__img { width: 42px; height: 42px; }
   .header__language { max-width: 82px; }
-  .header__theme { width: 38px; height: 38px; }
   .header__panel { inset-inline: .75rem; width: auto; border-radius: 0 0 18px 18px; }
   .footer__cols { grid-template-columns: 1fr; gap: 2rem; }
   .footer__bar { align-items: flex-start; flex-direction: column; }

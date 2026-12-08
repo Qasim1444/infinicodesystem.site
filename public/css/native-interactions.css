@@ -1,8 +1,3 @@
-.header__preference-form {
-    display: inline-flex;
-    margin: 0;
-}
-
 .header__language-button {
     color: #fff;
     min-height: 38px;

@@ -70,7 +70,7 @@ return [
         ],
         3 => [
             'year' => '2025',
-            'title' => 'CodeWire Academy launches',
+            'title' => 'Infinicode Academy launches',
             'text' => 'Extended our expertise into hands-on technology training and career programs.',
         ],
     ],

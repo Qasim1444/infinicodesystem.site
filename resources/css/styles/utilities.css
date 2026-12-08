@@ -1,5 +1,5 @@
 /* ============================================================
-   CodeWire Solutions — Utilities & Shared Components
+   Infinicode System — Utilities & Shared Components
    ============================================================ */
 
 /* ---------- Layout ---------- */
@@ -399,7 +399,7 @@
   .reveal { opacity: 1 !important; transform: none !important; }
 }
 
-/* ---------- Grid background decoration (removed for the light editorial theme) ---------- */
+/* ---------- Grid background decoration (removed from the editorial layout) ---------- */
 .bg-grid,
 .bg-glow { display: none; }
 

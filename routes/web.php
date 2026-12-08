@@ -5,7 +5,6 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\SitemapController;
 use App\Models\BlogPost;
 use App\Support\SiteData;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -233,16 +232,6 @@ Route::get('/careers', function () {
 
 Route::get('/contact', [ContactController::class, 'view'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
-Route::post('/preferences', function (Request $request): RedirectResponse {
-    $preferences = $request->validate([
-        'theme' => ['required', 'in:light,dark'],
-    ]);
-
-    $request->session()->put($preferences);
-    $request->session()->forget('locale');
-
-    return back();
-})->name('preferences.update');
 Route::redirect('/login', '/admin/login')->name('login');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

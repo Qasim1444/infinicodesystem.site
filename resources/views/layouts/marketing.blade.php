@@ -9,10 +9,11 @@
     $seoTwitterCard = $__env->yieldContent('twitterCard', $twitterCard ?? 'summary_large_image');
 @endphp
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="{{ session('theme', 'light') }}">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" type="image/webp" href="{{ asset('storage/images/favicon.webp') }}">
     <title>{{ $seoTitle }}</title>

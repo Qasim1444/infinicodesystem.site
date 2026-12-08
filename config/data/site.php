@@ -8,7 +8,7 @@ return [
         'description' => 'Infinicode System is a software development and technology company helping startups, businesses and organizations design, build, launch and scale digital products.',
         'founded' => 2022,
         'domain' => 'infinicodesystem.site',
-        'apiBase' => 'https://api.codewiresolutions.com/api',
+        'apiBase' => 'https://api.infinicodesystem.site/api',
     ],
     'contact' => [
         'email' => 'info@infinicodesystem.site',

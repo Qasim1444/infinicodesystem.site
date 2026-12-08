@@ -1,6 +1,5 @@
 @php
     $path = '/'.trim(request()->path(), '/');
-    $theme = session('theme', 'light');
     $serviceMenuGroups = [
         [
             'title' => 'AI & Automation',
@@ -34,7 +33,6 @@
         ['title' => 'AI & Data Engineers', 'items' => ['Hire Machine Learning Engineers', 'Hire Data Scientists Engineers']],
         ['title' => 'Full Stack & DevOps', 'items' => ['Hire Python Developers', 'Hire DevOps Developers', 'Hire React JS Developers']],
         ['title' => 'Mobile App Engineers', 'items' => ['Hire Flutter Developers', 'Hire React Native Developers', 'Hire Android Developers']],
-        ['title' => 'Web Applications', 'items' => ['Hire Ruby on Rails Developers', 'Hire Django Developers', 'Hire Go Developers']],
     ];
     $industryPages = \App\Support\SiteData::industries();
     $industryMenuGroups = [
@@ -54,11 +52,24 @@
             ['label' => 'Ask About Enrollment', 'to' => '/contact?topic=Academy%20Enrollment'],
         ]],
     ];
+    $insightMenuGroups = [
+        ['title' => 'Explore Insights', 'items' => [
+            ['label' => 'Latest Articles', 'to' => '/blog'],
+            ['label' => 'Software & AI Blog', 'to' => '/blog'],
+        ]],
+        ['title' => 'Guides & Answers', 'items' => [
+            ['label' => 'Resources & Guides', 'to' => '/resources'],
+            ['label' => 'Frequently Asked Questions', 'to' => '/faq'],
+        ]],
+        ['title' => 'Customer Work', 'items' => [
+            ['label' => 'Case Studies', 'to' => '/work'],
+            ['label' => 'Success Stories', 'to' => '/work'],
+        ]],
+    ];
     $menuQuickLinks = [
         ['label' => 'About Us', 'to' => '/about'],
         ['label' => 'Our Work', 'to' => '/work'],
         ['label' => 'Success Stories', 'to' => '/work'],
-        ['label' => 'Blog', 'to' => '/blog'],
         ['label' => 'Careers', 'to' => '/careers'],
         ['label' => 'Privacy Policy', 'to' => '/privacy-policy'],
         ['label' => 'Contact', 'to' => '/contact'],
@@ -163,26 +174,33 @@
                 </div>
             </details>
             <a href="{{ route('about') }}" class="header__link header__link--secondary {{ $path === '/about' ? 'Link-active' : '' }}">About</a>
-            <a href="{{ route('blog') }}" class="header__link header__link--secondary {{ str_starts_with($path, '/blog') ? 'Link-active' : '' }}">Blog</a>
+            <details class="header__dropdown">
+                <summary class="header__link header__dropdown-trigger {{ str_starts_with($path, '/blog') || str_starts_with($path, '/resources') || str_starts_with($path, '/faq') ? 'Link-active' : '' }}">
+                    Insights
+                    @include('components.marketing.app-icon', ['name' => 'chevron-down', 'size' => 15])
+                </summary>
+                <div class="reference-nav-menu reference-nav-menu--insights" role="region" aria-label="Insights menu">
+                    <div class="reference-nav-menu__feature">
+                        <span>Ideas from our team</span>
+                        <h2>Useful thinking for your next digital product.</h2>
+                        <p>Read practical notes on software delivery, technology, and building tools around real business needs.</p>
+                        <a href="{{ route('blog') }}">Visit the blog <span aria-hidden="true">→</span></a>
+                    </div>
+                    @foreach ($insightMenuGroups as $group)
+                        <div class="reference-nav-menu__group">
+                            <h3>{{ $group['title'] }}</h3>
+                            @foreach ($group['items'] as $insightItem)
+                                <a href="{{ $insightItem['to'] }}">{{ $insightItem['label'] }} <span aria-hidden="true">↗</span></a>
+                            @endforeach
+                        </div>
+                    @endforeach
+                </div>
+            </details>
             <a href="{{ route('contact') }}" class="header__link header__link--secondary {{ $path === '/contact' ? 'Link-active' : '' }}">Contact</a>
         </nav>
 
         <div class="header__actions">
             <a href="{{ route('contact') }}" class="btn btn--primary btn--sm header__cta">Start a Project</a>
-
-            <form class="header__preference-form" method="post" action="{{ route('preferences.update') }}">
-                @csrf
-                <button
-                    class="header__theme"
-                    type="submit"
-                    name="theme"
-                    value="{{ $theme === 'dark' ? 'light' : 'dark' }}"
-                    aria-label="{{ $theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode' }}"
-                    title="{{ $theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode' }}"
-                >
-                    @include('components.marketing.app-icon', ['name' => $theme === 'dark' ? 'sun' : 'moon', 'size' => 19])
-                </button>
-            </form>
 
             <details class="header__mobile">
                 <summary class="header__burger" aria-label="Open navigation menu" aria-controls="mobile-menu">
@@ -231,6 +249,16 @@
                             @endforeach
                         @endforeach
                         <a class="reference-mobile-group__all" href="{{ route('academy') }}">Explore the Academy →</a>
+                    </details>
+                    <details class="reference-mobile-group">
+                        <summary>Insights <span aria-hidden="true">+</span></summary>
+                        @foreach ($insightMenuGroups as $group)
+                            <h3>{{ $group['title'] }}</h3>
+                            @foreach ($group['items'] as $insightItem)
+                                <a href="{{ $insightItem['to'] }}">{{ $insightItem['label'] }}</a>
+                            @endforeach
+                        @endforeach
+                        <a class="reference-mobile-group__all" href="{{ route('blog') }}">Visit the blog →</a>
                     </details>
                     @foreach ($menuQuickLinks as $menuItem)
                         <a href="{{ $menuItem['to'] }}" class="header__panel-link">{{ $menuItem['label'] }}</a>

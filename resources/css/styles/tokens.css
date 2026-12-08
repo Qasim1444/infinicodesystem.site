@@ -1,9 +1,11 @@
 /* ============================================================
-   CodeWire Solutions — Design Tokens
+   Infinicode System — Design Tokens
    Brand: Midnight navy foundation + electric blue and cyan accents
    ============================================================ */
 
 :root {
+  color-scheme: light;
+
   /* ---- Brand palette ---- */
   --black: #06112c;
   --charcoal: #091936;
@@ -119,51 +121,4 @@
   --z-top: 1300;
 
   --header-h: 76px;
-}
-
-html[data-theme='dark'] {
-  color-scheme: dark;
-  --off-white: #dce8ff;
-  --bg-base: #071226;
-  --bg-elev: #0c1b34;
-  --bg-elev-2: #122748;
-  --bg-light: #091830;
-  --bg-white: #0c1b34;
-  --bg-dark: #050d1e;
-  --text-hi: #f5f8ff;
-  --text-body: #d0d9e9;
-  --text-muted: #9aaac2;
-  --text-faint: rgba(208, 217, 233, 0.48);
-  --text-ink: #f5f8ff;
-  --text-ink-body: #d0d9e9;
-  --text-ink-muted: #9aaac2;
-  --border: rgba(197, 217, 255, 0.12);
-  --border-strong: rgba(197, 217, 255, 0.2);
-  --border-ink: rgba(197, 217, 255, 0.12);
-  --border-ink-strong: rgba(197, 217, 255, 0.2);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.14);
-  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.4);
-}
-
-html[data-theme='dark'] .section--light,
-html[data-theme='dark'] .surface-light,
-html[data-theme='dark'] .section--white,
-html[data-theme='dark'] .surface-white {
-  background: var(--bg-light);
-  color: var(--text-ink-body);
-}
-
-html[data-theme='dark'] .tag,
-html[data-theme='dark'] .section--light .tag,
-html[data-theme='dark'] .section--white .tag {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-body);
-  border-color: var(--border);
-}
-
-html[data-theme='dark'] .btn--light {
-  --btn-bg: #eaf1ff;
-  --btn-fg: #071632;
-  --btn-border: #eaf1ff;
 }

@@ -99,7 +99,7 @@ class MarketingBladePagesTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('https://cdn.tailwindcss.com', false)
+            ->assertSee('/css/tailwind.css', false)
             ->assertSee('/css/site.css', false)
             ->assertSee('/css/pages.css', false)
             ->assertSee('/css/native-interactions.css', false)
@@ -158,30 +158,6 @@ class MarketingBladePagesTest extends TestCase
         $response->assertOk()
             ->assertSee($filteredResource['title'])
             ->assertDontSee($otherResource['title']);
-    }
-
-    public function test_preferences_change_language_and_theme_server_side(): void
-    {
-        $serviceUrl = route('service-detail', ['slug' => 'web-development']);
-
-        $this->from($serviceUrl)
-            ->post(route('preferences.update'), ['locale' => 'ar', 'theme' => 'dark'])
-            ->assertRedirect($serviceUrl)
-            ->assertSessionHas('locale', 'ar')
-            ->assertSessionHas('theme', 'dark');
-
-        $this->get($serviceUrl)
-            ->assertOk()
-            ->assertSee('<html lang="ar" dir="rtl" data-theme="dark">', false)
-            ->assertSee('تطوير تطبيقات الويب');
-    }
-
-    public function test_preferences_reject_unsupported_language_or_theme_values(): void
-    {
-        $this->from(route('home'))
-            ->post(route('preferences.update'), ['locale' => 'fr', 'theme' => 'dark'])
-            ->assertRedirect(route('home'))
-            ->assertSessionHasErrors('locale');
     }
 
     public function test_home_blog_and_sitemap_render_published_database_posts_only(): void

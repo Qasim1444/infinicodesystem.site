@@ -435,12 +435,11 @@ return [
     ],
     'projectCategories' => [
         0 => 'All',
-        1 => 'Web Applications',
-        2 => 'Mobile Apps',
-        3 => 'E-commerce',
-        4 => 'WordPress',
-        5 => 'UI/UX',
-        6 => 'AI & Automation',
+        1 => 'Mobile Apps',
+        2 => 'E-commerce',
+        3 => 'WordPress',
+        4 => 'UI/UX',
+        5 => 'AI & Automation',
     ],
     'projects' => [
         0 => [

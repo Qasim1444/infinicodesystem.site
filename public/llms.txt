@@ -32,7 +32,7 @@ Use this file to find the public pages that explain the company, its services, i
 
 ## Learning and resources
 
-- [CodeWire Academy](https://infinicodesystem.site/academy): Practical technology courses and learning paths.
+- [Infinicode Academy](https://infinicodesystem.site/academy): Practical technology courses and learning paths.
 - [Student projects](https://infinicodesystem.site/student-projects): Projects created by academy students.
 - [Blog](https://infinicodesystem.site/blog): Software development articles and guides.
 - [Technologies](https://infinicodesystem.site/technologies): Technologies used by the engineering team.

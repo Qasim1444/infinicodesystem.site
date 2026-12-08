@@ -4,7 +4,7 @@ return [
     'allFaqs' => [
         0 => [
             'q' => 'What does Infinicode System actually do?',
-            'a' => 'We’re a software studio. We design, build, launch and maintain custom web and mobile products — and through CodeWire Academy we train people to build software too. If it involves shipping quality software, it’s in our wheelhouse.',
+            'a' => 'We’re a software studio. We design, build, launch and maintain custom web and mobile products — and through Infinicode Academy we train people to build software too. If it involves shipping quality software, it’s in our wheelhouse.',
         ],
         1 => [
             'q' => 'Where are you based, and do you work remotely?',
@@ -44,7 +44,7 @@ return [
         ],
         10 => [
             'q' => 'Do I get a certificate?',
-            'a' => 'Yes — every course ends with a CodeWire Academy certificate. More importantly, you finish with real, reviewed projects in a portfolio you can show employers or clients.',
+            'a' => 'Yes — every course ends with an Infinicode Academy certificate. More importantly, you finish with real, reviewed projects in a portfolio you can show employers or clients.',
         ],
         11 => [
             'q' => 'When does the next cohort start?',
@@ -63,7 +63,7 @@ return [
             'items' => [
                 0 => [
                     'q' => 'What does Infinicode System actually do?',
-                    'a' => 'We’re a software studio. We design, build, launch and maintain custom web and mobile products — and through CodeWire Academy we train people to build software too. If it involves shipping quality software, it’s in our wheelhouse.',
+                    'a' => 'We’re a software studio. We design, build, launch and maintain custom web and mobile products — and through Infinicode Academy we train people to build software too. If it involves shipping quality software, it’s in our wheelhouse.',
                 ],
                 1 => [
                     'q' => 'Where are you based, and do you work remotely?',
@@ -117,7 +117,7 @@ return [
                 ],
                 2 => [
                     'q' => 'Do I get a certificate?',
-                    'a' => 'Yes — every course ends with a CodeWire Academy certificate. More importantly, you finish with real, reviewed projects in a portfolio you can show employers or clients.',
+                    'a' => 'Yes — every course ends with an Infinicode Academy certificate. More importantly, you finish with real, reviewed projects in a portfolio you can show employers or clients.',
                 ],
                 3 => [
                     'q' => 'When does the next cohort start?',

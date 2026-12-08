@@ -71,7 +71,7 @@
                                     @endforeach
                                 </optgroup>
                                 <optgroup label="Academy">
-                                    <option value="CodeWire Academy — Enrollment" @selected($selectedSubject === 'CodeWire Academy — Enrollment')>CodeWire Academy — Enrollment</option>
+                                    <option value="Infinicode Academy — Enrollment" @selected($selectedSubject === 'Infinicode Academy — Enrollment')>Infinicode Academy — Enrollment</option>
                                 </optgroup>
                                 <option value="General enquiry" @selected($selectedSubject === 'General enquiry')>General enquiry</option>
                             </select>
