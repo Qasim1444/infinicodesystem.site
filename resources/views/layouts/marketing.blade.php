@@ -36,6 +36,7 @@
     @include('layouts.partials.tailwind')
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     <link rel="stylesheet" href="{{ asset('css/pages.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/marketing.css') }}">
     <link rel="stylesheet" href="{{ asset('css/native-interactions.css') }}">
     @yield('head')
 </head>
