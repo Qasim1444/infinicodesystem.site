@@ -119,7 +119,7 @@
                     </div>
 
                     <div class="contact-info__map card">
-                        <iframe src="https://www.google.com/maps?q=Vehari,Punjab,Pakistan&z=12&output=embed" title="CodeWire Solutions location — Vehari, Pakistan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                        <iframe src="https://www.google.com/maps?q=Vehari,Punjab,Pakistan&z=12&output=embed" title="Infinicode System location — Vehari, Pakistan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                     </div>
                 </aside>
             </div>

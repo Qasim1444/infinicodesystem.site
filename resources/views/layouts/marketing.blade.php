@@ -9,7 +9,7 @@
     $seoTwitterCard = $__env->yieldContent('twitterCard', $twitterCard ?? 'summary_large_image');
 @endphp
 <!doctype html>
-<html lang="{{ session('locale', 'en') }}" dir="{{ session('locale', 'en') === 'ar' ? 'rtl' : 'ltr' }}" data-theme="{{ session('theme', 'light') }}">
+<html lang="en" dir="ltr" data-theme="{{ session('theme', 'light') }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

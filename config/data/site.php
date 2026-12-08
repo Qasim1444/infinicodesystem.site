@@ -2,10 +2,10 @@
 
 return [
     'company' => [
-        'name' => 'CodeWire Solutions',
-        'shortName' => 'CodeWire',
+        'name' => 'Infinicode System',
+        'shortName' => 'Infinicode',
         'tagline' => 'We build digital products that move businesses forward.',
-        'description' => 'CodeWire Solutions is a software development and technology company helping startups, businesses and organizations design, build, launch and scale digital products.',
+        'description' => 'Infinicode System is a software development and technology company helping startups, businesses and organizations design, build, launch and scale digital products.',
         'founded' => 2022,
         'domain' => 'infinicodesystem.site',
         'apiBase' => 'https://api.codewiresolutions.com/api',

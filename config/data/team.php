@@ -55,7 +55,7 @@ return [
     'timeline' => [
         0 => [
             'year' => '2022',
-            'title' => 'CodeWire Solutions founded',
+            'title' => 'Infinicode System founded',
             'text' => 'Started as a small, senior team focused on custom software for growing businesses.',
         ],
         1 => [

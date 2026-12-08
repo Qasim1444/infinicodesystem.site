@@ -1,10 +1,9 @@
-@php($locale = session('locale', 'en'))
 <footer class="footer section--dark">
     <div class="container container--wide">
         <div class="footer__main">
             <div class="footer__brand">
                 @include('components.marketing.site-logo')
-                <p class="footer__desc">{{ $locale === 'ar' ? 'نساعد الشركات على تصميم المنتجات الرقمية وبنائها وإطلاقها وتطويرها.' : $site['company']['description'] }}</p>
+                <p class="footer__desc">{{ $site['company']['description'] }}</p>
                 <ul class="footer__contact">
                     <li>
                         @include('components.marketing.app-icon', ['name' => 'mail', 'size' => 16])
@@ -41,11 +40,11 @@
             </nav>
         </div>
         <div class="footer__bar">
-            <p>&copy; {{ date('Y') }} {{ $site['company']['name'] }}. {{ $locale === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.' }}</p>
+            <p>&copy; {{ date('Y') }} {{ $site['company']['name'] }}. All rights reserved.</p>
             <div class="footer__legal">
-                <a href="/contact">{{ $locale === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy' }}</a>
+                <a href="{{ route('privacy-policy') }}">Privacy Policy</a>
                 <span aria-hidden="true">&middot;</span>
-                <a href="/contact">{{ $locale === 'ar' ? 'شروط الخدمة' : 'Terms of Service' }}</a>
+                <a href="{{ route('terms-conditions') }}">Terms of Service</a>
             </div>
         </div>
     </div>

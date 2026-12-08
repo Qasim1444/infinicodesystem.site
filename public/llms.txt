@@ -1,6 +1,6 @@
 # Infinicode System
 
-> CodeWire Solutions provides software engineering services for custom web, mobile, SaaS, CRM, ERP, POS, API, and AI products.
+> Infinicode System provides software engineering services for custom web, mobile, SaaS, CRM, ERP, POS, API, and AI products.
 
 Use this file to find the public pages that explain the company, its services, its work, and its educational resources.
 
@@ -12,7 +12,7 @@ Use this file to find the public pages that explain the company, its services, i
 - [Our work](https://infinicodesystem.site/work): Project portfolio and case studies.
 - [Client and student reviews](https://infinicodesystem.site/reviews): Feedback from clients and academy students.
 - [Engineers](https://infinicodesystem.site/engineers): Engineering roles and hiring information.
-- [Careers](https://infinicodesystem.site/careers): Working at CodeWire Solutions and current career information.
+- [Careers](https://infinicodesystem.site/careers): Working at Infinicode System and current career information.
 
 ## Services
 

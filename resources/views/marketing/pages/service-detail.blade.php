@@ -33,9 +33,7 @@
             $featuresEn = $service['features'] ?? [];
             $featuresAr = $serviceArabic['features'] ?? $featuresEn;
             $relatedServices = collect($services ?? [])->where('slug', '!=', $slug)->take(3);
-            $localized = static fn (string $english, ?string $arabic = null): string => session('locale', 'en') === 'ar'
-                ? ($arabic ?? $english)
-                : $english;
+            $localized = static fn (string $english, ?string $arabic = null): string => $english;
         @endphp
 
         <main class="service-detail service-detail--{{ $slug }}">

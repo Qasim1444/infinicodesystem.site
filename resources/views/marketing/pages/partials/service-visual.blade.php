@@ -1,7 +1,5 @@
 @php
-    $localized = static fn (string $english, ?string $arabic = null): string => session('locale', 'en') === 'ar'
-        ? ($arabic ?? $english)
-        : $english;
+    $localized = static fn (string $english, ?string $arabic = null): string => $english;
 @endphp
 <div class="service-visual service-visual--{{ $slug }}" aria-hidden="true">
     <div class="visual-window__top"><span></span><span></span><span></span><small>{{ $localized($copy['visualTitle'] ?? '', $copyAr['visualTitle'] ?? ($copy['visualTitle'] ?? '')) }}</small></div>

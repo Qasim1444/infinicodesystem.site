@@ -3589,7 +3589,10 @@ JSON;
     public static function all(): array
     {
         if (self::$articles === null) {
-            self::$articles = json_decode(self::ARTICLES, true, 512, JSON_THROW_ON_ERROR);
+            $legacyArticles = json_decode(self::ARTICLES, true, 512, JSON_THROW_ON_ERROR);
+            $referenceArticles = array_reverse(require config_path('data/referenceBlogPosts.php'));
+
+            self::$articles = array_merge($legacyArticles, $referenceArticles);
         }
 
         return self::$articles;

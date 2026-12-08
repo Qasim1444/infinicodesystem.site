@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $posts = BlogPost::query()
+        $allPosts = BlogPost::query()
             ->published()
             ->with('category:id,name')
             ->orderByDesc('published_at')
@@ -20,13 +21,35 @@ class BlogController extends Controller
                 'title' => $post->title,
                 'category' => $post->category?->name ?? '',
                 'excerpt' => $post->excerpt,
+                'image' => $post->image ?: '/storage/images/blog-featured-1-1.webp',
             ])
             ->all();
+        $blogCategories = collect($allPosts)->pluck('category')->filter()->unique()->values()->all();
+        $searchTerm = $request->query('search');
+        $searchTerm = is_string($searchTerm) ? trim($searchTerm) : '';
+        $selectedCategory = $request->query('category');
+        $selectedCategory = is_string($selectedCategory) && in_array($selectedCategory, $blogCategories, true)
+            ? $selectedCategory
+            : '';
+        $normalizedSearchTerm = mb_strtolower($searchTerm);
+
+        $posts = array_values(array_filter(
+            $allPosts,
+            static function (array $post) use ($normalizedSearchTerm, $selectedCategory): bool {
+                $matchesCategory = $selectedCategory === '' || $post['category'] === $selectedCategory;
+                $searchableText = mb_strtolower($post['title'].' '.$post['excerpt'].' '.$post['category']);
+                $matchesSearch = $normalizedSearchTerm === '' || str_contains($searchableText, $normalizedSearchTerm);
+
+                return $matchesCategory && $matchesSearch;
+            },
+        ));
 
         return view('marketing.blog.index', [
             'posts' => $posts,
-            'blogCategories' => collect($posts)->pluck('category')->filter()->unique()->values()->all(),
+            'blogCategories' => $blogCategories,
             'featuredPost' => $posts[0] ?? null,
+            'searchTerm' => $searchTerm,
+            'selectedCategory' => $selectedCategory,
         ]);
     }
 

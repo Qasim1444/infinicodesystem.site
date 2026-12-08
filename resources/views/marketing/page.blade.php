@@ -16,6 +16,8 @@
         'technologies' => 'Technologies We Use',
         'student-projects' => 'Student Projects',
         'careers' => 'Careers',
+        'privacy-policy' => 'Privacy Policy',
+        'terms-conditions' => 'Terms & Conditions',
         'not-found' => 'Page Not Found',
         default => str($page)->replace('-', ' ')->title()->toString(),
     };
@@ -36,6 +38,8 @@
         'technologies' => 'Explore the technologies and platforms used by our engineering teams.',
         'student-projects' => 'Browse projects created by students at CodeWire Academy.',
         'careers' => 'Learn about the values and opportunities at Infinicode System.',
+        'privacy-policy' => 'How Infinicode System handles information submitted through this website.',
+        'terms-conditions' => 'Terms for using the Infinicode System website and contacting our team.',
         'not-found' => 'The page you requested could not be found.',
         default => 'Infinicode System builds custom digital products and software for growing businesses.',
     };
@@ -49,7 +53,7 @@
             <div class="container hero__layout">
                 <div class="hero__content">
                     <h1 class="display hero__title" data-reveal="80">Smart Software<br>Real Growth</h1>
-                    <p class="lead hero__lead" data-reveal="160">CodeWire Solutions designs, builds and scales web, mobile and AI products — from first prototype to production. A senior team, fixed timelines and honest communication, start to finish.</p>
+                    <p class="lead hero__lead" data-reveal="160">Infinicode System designs, builds and scales web, mobile and AI products — from first prototype to production. A senior team, fixed timelines and honest communication, start to finish.</p>
                     <div class="btn-group hero__cta" data-reveal="240">
                         <a href="{{ route('contact') }}" class="btn btn--primary btn--lg">Start a Project <span aria-hidden="true">→</span></a>
                         <a href="{{ route('work') }}" class="btn btn--ghost btn--lg">View Our Work</a>
@@ -106,7 +110,7 @@
         </section>
 
         <section class="section">
-            <div class="container"><div class="section-head"><p class="eyebrow">Why CodeWire</p><h2>A partner you can actually build with</h2><p>Senior engineering and honest communication — software that works, on a timeline you can trust.</p></div>
+            <div class="container"><div class="section-head"><p class="eyebrow">Why Infinicode System</p><h2>A partner you can actually build with</h2><p>Senior engineering and honest communication — software that works, on a timeline you can trust.</p></div>
                 <div class="grid grid-3">@foreach ($differentiators as $item)<article class="card why-card"><span class="icon-tile">@include('components.marketing.app-icon', ['name' => $item['icon'] ?? 'check'])</span><h3 class="why-card__title">{{ $item['title'] }}</h3><p class="why-card__text">{{ $item['text'] }}</p></article>@endforeach</div>
             </div>
         </section>
@@ -173,7 +177,7 @@
             </div>
         </section>
 
-        <section class="section surface-elev"><div class="container"><div class="between services__head"><div class="section-head"><p class="eyebrow">Insights</p><h2>From the CodeWire blog</h2><p>Practical thinking on building, shipping and scaling software.</p></div><a href="{{ route('blog') }}" class="btn btn--ghost services__head-cta">All Articles →</a></div><div class="grid grid-3">@foreach ($recentPosts as $post)<article class="card"><span class="eyebrow">{{ $post['category'] }}</span><h3>{{ $post['title'] }}</h3><p>{{ $post['excerpt'] }}</p><a href="{{ route('blog-post', $post['slug']) }}">Read the guide →</a></article>@endforeach</div></div></section>
+        <section class="section surface-elev"><div class="container"><div class="between services__head"><div class="section-head"><p class="eyebrow">Insights</p><h2>From the Infinicode blog</h2><p>Practical thinking on building, shipping and scaling software.</p></div><a href="{{ route('blog') }}" class="btn btn--ghost services__head-cta">All Articles →</a></div><div class="grid grid-3">@foreach ($recentPosts as $post)<article class="card"><span class="eyebrow">{{ $post['category'] }}</span><h3>{{ $post['title'] }}</h3><p>{{ $post['excerpt'] }}</p><a href="{{ route('blog-post', $post['slug']) }}">Read the guide →</a></article>@endforeach</div></div></section>
         <section class="section"><div class="container"><div class="conversion-band"><div><p class="eyebrow">Have a project in mind?</p><h2>Let’s turn a clear idea into useful software.</h2></div><a class="btn btn--primary btn--lg" href="{{ route('consultation') }}">Book a consultation →</a></div></div></section>
     </div>
 @elseif ($page === 'about')
@@ -255,6 +259,12 @@
     <section class="section surface-elev"><div class="container"><div class="roles-empty card"><span class="badge badge--dot">Open application</span><h2 class="roles-empty__title">Interested in working with us?</h2><p class="roles-empty__text">Tell us about your experience, the kind of work you enjoy, and how you could contribute to our team.</p><div class="roles-empty__actions"><a class="btn btn--primary" href="mailto:{{ \App\Support\SiteData::site()['contact']['email'] }}">Email your profile</a></div></div></div></section>
 @elseif ($page === 'not-found')
     <section class="page-hero page-hero--compact"><div class="container"><p class="eyebrow">404 · Page not found</p><h1 class="display">We couldn’t find that page</h1><p class="lead">The link may be outdated, or the page may have moved. Let’s get you back on track.</p><div class="btn-group"><a href="{{ route('home') }}" class="btn btn--primary btn--lg">Go to homepage</a><a href="{{ route('contact') }}" class="btn btn--ghost btn--lg">Contact us</a></div></div></section>
+@elseif ($page === 'privacy-policy')
+    <section class="page-hero page-hero--compact"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a><span class="sep">/</span><span aria-current="page">Privacy Policy</span></nav><div class="page-hero__inner"><p class="eyebrow">Your information</p><h1 class="display">Privacy Policy</h1><p class="lead">This page explains what information we receive through our website and how we use it to respond to you.</p></div></div></section>
+    <section class="section"><div class="container legal-content"><p class="muted">Last updated: {{ date('F j, Y') }}</p><h2>Information you send us</h2><p>When you submit a contact or consultation form, we receive the details you provide, such as your name, email address, optional phone number and company, subject, message, and any requested contact time or method.</p><h2>How we use it</h2><p>We use enquiry details to understand your request, respond to you, prepare a relevant proposal, and keep a record of the conversation. We may also use the technical details attached to a request, such as its source, IP address, and browser user agent, to operate and protect the service.</p><h2>Storage and service providers</h2><p>Enquiries are stored in the website’s business systems and may be sent to our team by email. Hosting, email, and other providers may process information only as needed to deliver those services.</p><h2>Cookies and preferences</h2><p>The site uses session functionality for normal operation and to remember the language and theme choices you submit. We do not use the reference site’s advertising pixel or conversion tracking features in this Laravel site.</p><h2>Retention and your choices</h2><p>We keep enquiry information while it is needed to respond and maintain relevant business records. To ask us to correct or delete information you submitted, contact <a href="mailto:{{ \App\Support\SiteData::site()['contact']['email'] }}">{{ \App\Support\SiteData::site()['contact']['email'] }}</a>.</p><h2>Policy updates</h2><p>We may update this page when our website or information practices change. The date above shows when this page was last updated.</p><a class="btn btn--ghost mt-5" href="{{ route('contact') }}">Contact our team</a></div></section>
+@elseif ($page === 'terms-conditions')
+    <section class="page-hero page-hero--compact"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a><span class="sep">/</span><span aria-current="page">Terms &amp; Conditions</span></nav><div class="page-hero__inner"><p class="eyebrow">Using this website</p><h1 class="display">Terms &amp; Conditions</h1><p class="lead">These terms cover access to this website and the information published on it.</p></div></div></section>
+    <section class="section"><div class="container legal-content"><p class="muted">Last updated: {{ date('F j, Y') }}</p><h2>Website information</h2><p>The site describes Infinicode System’s software development, technology, and training services. We work to keep the information useful and current, but examples and general information on the site are not a project proposal or a guarantee of a particular result.</p><h2>Project enquiries</h2><p>Submitting a form or receiving an estimate does not by itself create a services contract. Any project scope, fees, schedule, ownership terms, and support obligations will be agreed separately in writing before work begins.</p><h2>Site content and acceptable use</h2><p>Unless a page says otherwise, website text, graphics, and brand assets belong to Infinicode System or their respective rights holders. You may link to public pages, but may not copy or republish substantial site content, interfere with the site, or use it unlawfully without permission.</p><h2>External services</h2><p>This website may link to third-party websites. Those services have their own terms and privacy practices, which apply when you use them.</p><h2>Changes and contact</h2><p>We may update these terms as the site changes. Continued use after an update means you are using the current version. For questions, contact <a href="mailto:{{ \App\Support\SiteData::site()['contact']['email'] }}">{{ \App\Support\SiteData::site()['contact']['email'] }}</a>.</p><a class="btn btn--ghost mt-5" href="{{ route('contact') }}">Contact our team</a></div></section>
 @else
     <section class="page-hero page-hero--compact"><div class="container"><p class="section-eyebrow">Infinicode System</p><h1 class="display">{{ $title }}</h1><p class="lead">{{ $description }}</p><a class="btn btn--primary" href="{{ route('contact') }}">Start a conversation</a></div></section>
 @endif

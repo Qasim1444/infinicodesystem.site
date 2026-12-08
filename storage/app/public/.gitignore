@@ -2,3 +2,5 @@
 !.gitignore
 !images/
 !images/**
+!blogs-images/
+!blogs-images/**

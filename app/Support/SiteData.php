@@ -61,6 +61,22 @@ class SiteData
         return static::file('projects')['projects'];
     }
 
+    public static function industries(): array
+    {
+        return static::file('industries')['industries'];
+    }
+
+    public static function getIndustry(?string $slug): ?array
+    {
+        foreach (static::industries() as $industry) {
+            if (($industry['slug'] ?? null) === $slug) {
+                return $industry;
+            }
+        }
+
+        return null;
+    }
+
     public static function projectCategories(): array
     {
         return static::file('projects')['projectCategories'];

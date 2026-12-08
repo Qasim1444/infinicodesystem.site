@@ -1,19 +1,10 @@
 @php
-    $locale = session('locale', 'en');
-    $eyebrowText = $locale === 'ar'
-        ? ($eyebrowAr ?? $eyebrow ?? "Let's build together")
-        : ($eyebrow ?? "Let's build together");
-    $titleText = $locale === 'ar'
-        ? ($titleAr ?? $title ?? 'Have a project in mind? Let’s make it real.')
-        : ($title ?? 'Have a project in mind? Let’s make it real.');
+    $eyebrowText = $eyebrow ?? "Let's build together";
+    $titleText = $title ?? 'Have a project in mind? Let’s make it real.';
     $textContent = $text ?? null;
-    $textText = $locale === 'ar' ? ($textAr ?? $textContent) : $textContent;
-    $primaryText = $locale === 'ar'
-        ? ($primaryLabelAr ?? $primaryLabel ?? 'Start a Project')
-        : ($primaryLabel ?? 'Start a Project');
-    $secondaryText = $locale === 'ar'
-        ? ($secondaryLabelAr ?? $secondaryLabel ?? 'View Our Work')
-        : ($secondaryLabel ?? 'View Our Work');
+    $textText = $textContent;
+    $primaryText = $primaryLabel ?? 'Start a Project';
+    $secondaryText = $secondaryLabel ?? 'View Our Work';
 @endphp
 <section class="cta-band{{ !empty($flush) ? ' cta-band--flush' : '' }}">
     <div class="container">

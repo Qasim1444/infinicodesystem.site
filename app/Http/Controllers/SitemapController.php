@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
+use App\Support\SiteData;
 use Illuminate\Http\Response;
 
 class SitemapController extends Controller
@@ -14,6 +15,7 @@ class SitemapController extends Controller
             ['path' => '/', 'priority' => '1.0', 'changefreq' => 'weekly'],
             ['path' => '/about', 'priority' => '0.7', 'changefreq' => 'monthly'],
             ['path' => '/services', 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['path' => '/industries', 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['path' => '/work', 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['path' => '/blog', 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['path' => '/contact', 'priority' => '0.6', 'changefreq' => 'monthly'],
@@ -28,6 +30,14 @@ class SitemapController extends Controller
             ['path' => '/services/saas-development', 'priority' => '0.8', 'changefreq' => 'monthly'],
 
         ];
+
+        foreach (SiteData::industries() as $industry) {
+            $entries[] = [
+                'path' => '/industries/'.$industry['slug'],
+                'priority' => '0.7',
+                'changefreq' => 'monthly',
+            ];
+        }
 
         foreach (BlogPost::query()->published()->get(['slug', 'updated_at', 'published_at']) as $post) {
             $entries[] = [

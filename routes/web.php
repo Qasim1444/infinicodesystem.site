@@ -30,6 +30,7 @@ Route::get('/', function () {
             ])
             ->all(),
         'techCategories' => SiteData::techCategories(),
+        'allFaqs' => SiteData::allFaqs(),
         'differentiators' => SiteData::differentiators(),
         'processSteps' => SiteData::processSteps(),
         'courses' => SiteData::courses(),
@@ -50,6 +51,21 @@ Route::get('/services', function () {
         'services' => SiteData::services(),
     ]);
 })->name('services');
+
+Route::get('/industries', function () {
+    return view('marketing.pages.industries', [
+        'industries' => SiteData::industries(),
+    ]);
+})->name('industries');
+
+Route::get('/industries/{slug}', function (string $slug) {
+    $industry = SiteData::getIndustry($slug);
+    abort_unless($industry !== null, 404);
+
+    return view('marketing.pages.industry-detail', [
+        'industry' => $industry,
+    ]);
+})->name('industry-detail');
 
 $staticServicePages = [
     'laravel-development' => 'LaravelDevelopment',
@@ -219,17 +235,63 @@ Route::get('/contact', [ContactController::class, 'view'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::post('/preferences', function (Request $request): RedirectResponse {
     $preferences = $request->validate([
-        'locale' => ['required', 'in:en,ar'],
         'theme' => ['required', 'in:light,dark'],
     ]);
 
     $request->session()->put($preferences);
+    $request->session()->forget('locale');
 
     return back();
 })->name('preferences.update');
 Route::redirect('/login', '/admin/login')->name('login');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+
+$referencePageAliases = [
+    'ai-ml-development-services' => '/services/ai-automation',
+    'our-services' => '/services',
+    'ai-agent-development-services' => '/services/ai-automation',
+    'ai-automation-agency' => '/services/ai-automation',
+    'generative-ai' => '/services/ai-automation',
+    'quote' => '/consultation',
+    'computer-vision-development-services' => '/services/ai-automation',
+    'mobile-app-development' => '/services/mobile-development',
+    'devops-services' => '/services/devops-cloud',
+    'ai-chatbot-development' => '/services/ai-automation',
+    'web-application-development' => '/services/web-development',
+    'ecommerce-platforms' => '/services/pos-inventory',
+    'ecommerce-retails' => '/services/pos-inventory',
+    'automative-logistics' => '/services/crm-erp-development',
+    'healthcare' => '/services/custom-software',
+    'custom-software-development' => '/services/custom-software',
+    'technology-sevices' => '/technologies',
+    'hiring-developers' => '/engineers',
+    'flexible-teams' => '/engineers',
+    'dedicated-teams' => '/engineers',
+    'end-to-end-delivery' => '/consultation',
+    'case-studies' => '/work',
+    'blogs' => '/blog',
+    'contact-us' => '/contact',
+    'about-us' => '/about',
+    'our-work' => '/work',
+];
+
+foreach ($referencePageAliases as $sourcePath => $destination) {
+    Route::redirect('/'.$sourcePath, $destination, 301)->name('reference.'.$sourcePath);
+}
+
+Route::redirect('/{sourcePage}/contact-us', '/contact', 301)
+    ->where('sourcePage', '[A-Za-z0-9-]+')
+    ->name('reference.contextual-contact');
+Route::redirect('/{sourcePage}/about-us', '/about', 301)
+    ->where('sourcePage', '[A-Za-z0-9-]+')
+    ->name('reference.contextual-about');
+Route::redirect('/{sourcePage}/our-work', '/work', 301)
+    ->where('sourcePage', '[A-Za-z0-9-]+')
+    ->name('reference.contextual-work');
+
+Route::view('/privacy-policy', 'marketing.page', ['page' => 'privacy-policy'])->name('privacy-policy');
+Route::view('/terms-conditions', 'marketing.page', ['page' => 'terms-conditions'])->name('terms-conditions');
 
 Route::fallback(function () {
     return response()->view('marketing.pages.not-found', status: 404);
